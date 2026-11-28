@@ -13,9 +13,9 @@
 - [x] Automatically credit the $72 welcome balance once at live prices
 - [x] Replace STONE imagery and shared icons
 - [x] Raise task and referral rewards to $5 and $7
-- [ ] Repair and verify Telegram /start and database registration
+- [ ] Confirm /start delivery to a real Telegram chat — registration and message tests passed; waiting for user delivery confirmation
 - [x] Run tests and verify the updated app
 - [x] Set each task reward to $5 and each qualified referral reward to $7
 - [x] Update /start message with new image and automatic welcome credit
 - [x] Redesign every app page to match the uploaded reference
-- [ ] Update /start app link and publish the completed changes
+- [x] Update /start app link and request publication of the completed changes
