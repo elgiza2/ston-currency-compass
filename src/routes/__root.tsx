@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { initTelegramFullscreen } from "../lib/telegram";
 import { tonManifestUrl } from "../lib/tonconnect";
 import { TonConnectUIProvider } from "@tonconnect/ui-react";
+import { BottomNav } from "../components/gram/BottomNav";
 
 function NotFoundComponent() {
   return (
@@ -84,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" },
-      { name: "theme-color", content: "#0b080f" },
+      { name: "theme-color", content: "#090d16" },
       { title: "STONE Miner" },
       { name: "description", content: "Mine STON on Telegram and cash out in GRAM." },
       { property: "og:title", content: "STONE Miner" },
@@ -95,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
       {
         rel: "stylesheet",
@@ -135,6 +136,7 @@ function RootComponent() {
       <TonConnectUIProvider manifestUrl={tonManifestUrl()}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <BottomNav />
       </TonConnectUIProvider>
     </QueryClientProvider>
   );

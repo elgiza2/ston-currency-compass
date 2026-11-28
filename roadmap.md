@@ -25,3 +25,7 @@
 - [x] Point the wallet manifest at the published site (preview hosts answer 401/403 to wallets)
 - [x] Remove the requested withdrawal-terms and disclaimer text from /start and the servers page
 - [x] Create dedicated STONE database tables (stone_players, stone_verified_withdrawals, stone_referral_rewards) and switch server functions to them
+- [x] Remove dots from bottom navigation and redesign all 5 pages + withdrawal box with a brand-new UI
+- [x] Generate a clean landscape iOS 27.5 style image for the /start bot message and update bot-messages.ts
+- [x] Hide the Step 1 / Step 2 / Step 3 progress bar from the withdrawal box
+- [x] Add smooth page transition animation and sliding bottom-nav indicator animation

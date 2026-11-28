@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Rocket, Send, Users } from "lucide-react";
+import { ArrowUpRight, Check, CheckCircle2, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AppScreen } from "@/components/gram/AppScreen";
@@ -34,25 +34,39 @@ function TasksPage() {
   const { state, completeTaskReward } = useMining();
   const completedCount = TASKS.filter((t) => state.completedTasks.includes(t.id)).length;
   const left = TASKS.filter((t) => !state.completedTasks.includes(t.id)).length;
+  const completionPct = TASKS.length > 0 ? Math.round((completedCount / TASKS.length) * 100) : 0;
 
   return (
     <AppScreen>
       <UserHeader balance={state.coins} />
 
-      <section className="mb-6 flex flex-wrap items-end justify-between gap-3" data-enter>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Bounties</p>
-          <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Tasks</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            {left === 0 ? "All tasks completed" : `${left} available · $${TASK_USD} in ${COIN_SYMBOL} each`}
-          </p>
+      <section className="stone-surface mb-5 p-5" data-enter>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">Bounty Board</p>
+            <h1 className="mt-1 font-display text-3xl font-bold">Tasks</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {left === 0 ? "All tasks completed" : `${left} open · $${TASK_USD} in ${COIN_SYMBOL} per task`}
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-background/70 px-3.5 py-2 text-right">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Total Pool</p>
+            <p className="font-display text-lg font-bold text-accent tabular-nums">${TASKS.length * TASK_USD}</p>
+          </div>
         </div>
-        <span className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-bold tabular-nums text-accent">
-          {completedCount} / {TASKS.length} done
-        </span>
+
+        <div className="mt-4">
+          <div className="mb-1.5 flex items-center justify-between text-xs">
+            <span className="font-medium text-muted-foreground">Progress</span>
+            <span className="font-display font-bold tabular-nums text-foreground">{completedCount} / {TASKS.length} completed</span>
+          </div>
+          <div className="stone-progress">
+            <div style={{ width: `${completionPct}%` }} />
+          </div>
+        </div>
       </section>
 
-      <ul className="grid gap-3 md:grid-cols-2" data-enter>
+      <ul className="flex flex-col gap-3" data-enter>
         {TASKS.map((task) => (
           <TaskCard
             key={task.id}
@@ -63,7 +77,6 @@ function TasksPage() {
           />
         ))}
       </ul>
-
     </AppScreen>
   );
 }
@@ -102,29 +115,37 @@ function TaskCard({
   };
 
   return (
-    <li className="stone-surface flex items-center gap-3.5 p-4">
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
-        <img src={(task.kind === "app" ? rewardImages.pass : rewardImages.plane).url} alt="" className="h-14 w-14 object-contain" />
+    <li className={`stone-surface flex items-center gap-3.5 p-4 transition ${done ? "opacity-70" : "hover:border-primary/40"}`}>
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-background/70">
+        <img src={(task.kind === "app" ? rewardImages.pass : rewardImages.plane).url} alt="" className="h-10 w-10 object-contain" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-bold">{task.title}</p>
-        <p className="truncate text-xs text-muted-foreground">{task.handle}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 font-bold tabular-nums text-foreground">
-            <GramMark className="h-3 w-3 text-accent" />
+        <div className="flex items-center gap-2">
+          <p className="truncate font-display text-sm font-bold">{task.title}</p>
+          {done && <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />}
+        </div>
+        <p className="mt-0.5 truncate text-xs text-muted-foreground">{task.handle}</p>
+        <div className="mt-2 inline-flex items-center gap-2 rounded-lg border border-border bg-background/60 px-2.5 py-1 text-xs">
+          <span className="inline-flex items-center gap-1 font-display font-bold tabular-nums text-foreground">
+            <GramMark className="h-3 w-3 text-primary" />
             +{reward.toFixed(1)} {COIN_SYMBOL}
           </span>
-          <span className="font-semibold text-success">≈ ${TASK_USD}</span>
+          <span className="text-border">|</span>
+          <span className="font-semibold text-success">${TASK_USD}</span>
         </div>
       </div>
       <Button
         type="button"
         onClick={onClick}
         disabled={done || phase === "checking" || reward <= 0}
-        className="h-10 shrink-0 rounded-xl bg-peach-gradient px-4 text-xs font-bold text-primary-foreground shadow-peach disabled:bg-secondary disabled:bg-none disabled:text-muted-foreground disabled:shadow-none"
+        className={
+          done
+            ? "h-10 shrink-0 rounded-xl border border-success/30 bg-success/15 px-3.5 text-xs font-bold text-success shadow-none"
+            : "h-10 shrink-0 rounded-xl bg-peach-gradient px-4 font-display text-xs font-bold text-primary-foreground shadow-peach disabled:bg-secondary disabled:bg-none disabled:text-muted-foreground disabled:shadow-none"
+        }
         data-ready={phase === "ready" && !done}
       >
-        {done ? <Check className="h-4 w-4" /> : phase === "checking" ? "Checking…" : phase === "ready" ? "Claim" : "Start"}
+        {done ? <><Check className="h-3.5 w-3.5" /> Done</> : phase === "checking" ? <><Clock className="h-3.5 w-3.5 animate-pulse" /> Checking</> : phase === "ready" ? "Claim" : <>Open <ArrowUpRight className="h-3.5 w-3.5" /></>}
       </Button>
     </li>
   );

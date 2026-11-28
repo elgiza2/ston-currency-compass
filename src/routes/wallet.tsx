@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
-import { ArrowDownUp, ArrowUp, Check, ChevronRight, Info, Loader2, Tv, ShieldCheck, Users, Wallet, X } from "lucide-react";
+import { ArrowDownUp, ArrowUpRight, Check, ChevronRight, Info, Loader2, ShieldCheck, Tv, Users, Wallet, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { GramMark } from "@/components/gram/GramMark";
@@ -74,64 +74,89 @@ function WalletPage() {
     <AppScreen>
       <UserHeader balance={state.coins} />
 
-      <header className="mb-5" data-enter>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Vault</p>
-        <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Wallet</h1>
-      </header>
+      <section className="stone-home-console p-5 sm:p-6" data-enter>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">STONE Vault</p>
+            <h1 className="mt-1 font-display text-3xl font-bold">Wallet</h1>
+          </div>
+          <img src={rewardImages.wallet.url} alt="" className="h-14 w-14 shrink-0 object-contain" />
+        </div>
 
-      <section className="stone-surface p-6" data-enter>
-        <img src={rewardImages.wallet.url} alt="" className="mx-auto mb-4 h-28 w-28 object-contain" />
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Withdrawable</p>
-        <p className="mt-2 text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">
-          {state.gram.toFixed(3)} <span className="text-symbol-gradient">GRAM</span>
-        </p>
-        <p className="mt-1.5 text-base font-semibold text-success">≈ {formatUsd(gramUsd)} USD</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-border bg-background/70 p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Withdrawable GRAM</p>
+            <p className="mt-1.5 font-display text-3xl font-bold tracking-tight tabular-nums">
+              {state.gram.toFixed(3)} <span className="text-lg text-symbol-gradient">GRAM</span>
+            </p>
+            <p className="mt-1 text-xs font-semibold text-success tabular-nums">≈ {formatUsd(gramUsd)} USD</p>
+          </div>
+          <div className="rounded-xl border border-border bg-background/70 p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Mined {COIN_SYMBOL}</p>
+            <p className="mt-1.5 font-display text-3xl font-bold tracking-tight tabular-nums">
+              {state.coins.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
+            </p>
+            <p className="mt-1 text-xs font-semibold text-success tabular-nums">≈ {formatUsd(coinsUsd)} USD</p>
+          </div>
+        </div>
 
-        <Button
-          type="button"
-          onClick={() => {
-            haptic("medium");
-            setSheet("withdraw");
-          }}
-          className="mt-6 flex h-13 w-full max-w-sm items-center justify-center gap-2 rounded-2xl bg-peach-gradient text-base font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
-        >
-          <ArrowUp className="h-5 w-5" /> Withdraw GRAM
-        </Button>
-        <p className="mt-3 text-xs text-muted-foreground">{COIN_SYMBOL} or GRAM · no minimum · anytime</p>
+        <div className="mt-4 grid grid-cols-2 gap-2.5">
+          <Button
+            type="button"
+            onClick={() => {
+              haptic("medium");
+              setSheet("withdraw");
+            }}
+            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-peach-gradient font-display text-sm font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
+          >
+            <ArrowUpRight className="h-4 w-4" /> Withdraw
+          </Button>
+          <Button
+            type="button"
+            onClick={() => {
+              haptic("light");
+              setSheet("convert");
+            }}
+            variant="outline"
+            className="flex h-12 items-center justify-center gap-2 rounded-xl border-border bg-background/70 font-display text-sm font-bold"
+          >
+            <ArrowDownUp className="h-4 w-4 text-primary" /> Convert
+          </Button>
+        </div>
       </section>
 
-      <section className="stone-surface mt-4 flex items-center gap-4 p-5" data-enter>
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
-          <GramMark className="h-6 w-6" />
+      <section className="stone-surface mt-4 flex items-center gap-3.5 p-4" data-enter>
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${address ? "bg-success/15 text-success ring-success/30" : "bg-primary/15 text-primary ring-primary/25"}`}>
+          <Wallet className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{COIN_SYMBOL}</p>
-          <p className="text-xl font-extrabold tabular-nums">
-            {state.coins.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
+          <p className="font-display text-sm font-bold">{address ? "TON Wallet Connected" : "TON Wallet"}</p>
+          <p className="truncate font-mono text-xs text-muted-foreground">
+            {address ? shortAddress(address) : "Connect to pay fees or buy rigs"}
           </p>
-          <p className="text-xs font-semibold text-success">≈ {formatUsd(coinsUsd)}</p>
         </div>
         <Button
           type="button"
-          onClick={() => {
-            haptic("light");
-            setSheet("convert");
-          }}
-          variant="outline" className="flex h-11 shrink-0 items-center gap-2 rounded-xl border-border bg-background/70 px-4 text-xs font-bold"
+          onClick={() => (address ? tonConnectUI.disconnect() : tonConnectUI.openModal())}
+          variant={address ? "secondary" : "default"}
+          size="sm"
+          className={address ? "rounded-xl text-xs font-bold" : "rounded-xl bg-peach-gradient text-xs font-bold text-primary-foreground"}
         >
-          <ArrowDownUp className="h-4 w-4" /> Convert
+          {address ? "Disconnect" : "Connect"}
         </Button>
       </section>
 
-      <section className="stone-surface mt-4 p-5" data-enter>
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-secondary text-accent">
+      <section className="stone-surface mt-4 p-4 sm:p-5" data-enter>
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-primary">
             <GramMark className="h-4 w-4" />
           </span>
-          <p className="font-bold">Live market</p>
-          <span className="ml-auto h-2 w-2 rounded-full bg-success animate-live" />
+          <p className="font-display text-sm font-bold">Live Market Rates</p>
+          <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-semibold text-success">
+            <span className="h-1.5 w-1.5 rounded-full bg-success animate-live" /> Live
+          </span>
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-3.5 grid grid-cols-3 gap-2">
           <Tile label="GRAM" value={prices.gram != null ? formatUsd(prices.gram) : "—"} />
           <Tile label={COIN_SYMBOL} value={prices.coin != null ? formatUsd(prices.coin) : "—"} />
           <Tile
@@ -141,7 +166,7 @@ function WalletPage() {
             }
           />
         </div>
-        <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+        <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
           <Info className="h-3.5 w-3.5 shrink-0" />
           {prices.coin && prices.gram
             ? `${Math.round(prices.gram / prices.coin)} ${COIN_SYMBOL} ≈ 1 GRAM · prices from STON.fi`
@@ -149,27 +174,8 @@ function WalletPage() {
         </p>
       </section>
 
-      <section className="stone-surface mt-4 flex items-center gap-4 p-5" data-enter>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
-          <Wallet className="h-5 w-5" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="font-bold">{address ? "TON wallet connected" : "TON wallet"}</p>
-          <p className="truncate font-mono text-xs text-muted-foreground">
-            {address ? shortAddress(address) : "Not connected"}
-          </p>
-        </div>
-        <Button
-          type="button"
-          onClick={() => (address ? tonConnectUI.disconnect() : tonConnectUI.openModal())}
-          variant="ghost" className="flex shrink-0 items-center gap-1 text-xs font-bold text-accent"
-        >
-          {address ? "Disconnect" : "Connect"} <ChevronRight className="h-4 w-4" />
-        </Button>
-      </section>
-
-      <p className="mx-auto mt-6 flex max-w-xs items-start gap-2 text-center text-sm text-muted-foreground">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+      <p className="mx-auto mt-5 flex max-w-xs items-center justify-center gap-2 text-center text-xs text-muted-foreground">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
         Never share your seed phrase or private key.
       </p>
 
@@ -187,6 +193,8 @@ function WalletPage() {
         onClose={() => setSheet(null)}
         asset={withdrawAsset}
         amount={withdrawAsset === "GRAM" ? state.gram : state.coins}
+        gramBalance={state.gram}
+        stonBalance={state.coins}
         onAssetChange={setWithdrawAsset}
         feePaid={state.feePaid}
         referrals={referrals.data?.qualified ?? 0}
@@ -231,15 +239,15 @@ function Sheet({
 }) {
   return (
     <Drawer open={open} onOpenChange={(o) => !o && onClose()} shouldScaleBackground={false}>
-      <DrawerContent className="mx-auto max-h-[90dvh] max-w-md overflow-y-auto rounded-t-xl border-border bg-popover px-5 pb-8">
-        <div className="mt-4 flex items-center justify-between">
-          <DrawerTitle className="text-2xl font-extrabold">{title}</DrawerTitle>
+      <DrawerContent className="mx-auto max-h-[92dvh] max-w-md overflow-y-auto rounded-t-3xl border-border bg-popover px-5 pb-8">
+        <div className="mt-3 flex items-center justify-between border-b border-border/70 pb-3.5">
+          <DrawerTitle className="font-display text-xl font-bold">{title}</DrawerTitle>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-muted-foreground"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -310,7 +318,7 @@ function ConvertSheet({
           setAmount("");
           onClose();
         }}
-        className="mt-6 flex h-14 w-full items-center justify-center rounded-full bg-peach-gradient text-lg font-bold text-primary-foreground shadow-peach transition active:scale-[0.98] disabled:opacity-50"
+        className="mt-5 flex h-13 w-full items-center justify-center rounded-xl bg-peach-gradient font-display text-base font-bold text-primary-foreground shadow-peach transition active:scale-[0.98] disabled:opacity-50"
       >
         Convert to GRAM
       </Button>
@@ -324,6 +332,8 @@ function WithdrawSheet({
   onClose,
   asset,
   amount,
+  gramBalance,
+  stonBalance,
   onAssetChange,
   feePaid,
   referrals,
@@ -338,6 +348,8 @@ function WithdrawSheet({
   onClose: () => void;
   asset: "STON" | "GRAM";
   amount: number;
+  gramBalance: number;
+  stonBalance: number;
   onAssetChange: (asset: "STON" | "GRAM") => void;
   feePaid: boolean;
   referrals: number;
@@ -366,23 +378,42 @@ function WithdrawSheet({
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title={`Withdraw ${asset}`}>
-      <div className="mt-5 grid grid-cols-2 gap-2" role="group" aria-label="Withdrawal currency">
-        {(["STON", "GRAM"] as const).map((currency) => (
-          <Button key={currency} variant={currency === asset ? "default" : "outline"} aria-pressed={asset === currency} onClick={() => onAssetChange(currency)}>
-            {currency}
-          </Button>
-        ))}
+    <Sheet open={open} onClose={onClose} title="Withdraw">
+      <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-border bg-background/80 p-1.5" role="group" aria-label="Withdrawal currency">
+        {([
+          { id: "GRAM" as const, balance: gramBalance.toFixed(3) },
+          { id: "STON" as const, balance: stonBalance.toFixed(2) },
+        ]).map((item) => {
+          const active = item.id === asset;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onAssetChange(item.id)}
+              className={`flex flex-col items-start rounded-lg px-3 py-2 text-left transition ${
+                active
+                  ? "bg-primary text-primary-foreground shadow-peach"
+                  : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+              }`}
+            >
+              <span className="font-display text-xs font-bold tracking-wider">{item.id}</span>
+              <span className={`font-display text-sm font-bold tabular-nums ${active ? "text-primary-foreground" : "text-foreground"}`}>
+                {item.balance}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {check.nextStep === "fee" && (
         <StepBody
-          icon={<Wallet className="h-6 w-6" />}
-          title={`Pay the ${WITHDRAWAL_FEE} GRAM fee`}
-          text="One-time TON wallet payment."
+          icon={<Wallet className="h-5 w-5" />}
+          title={`Verify with ${WITHDRAWAL_FEE} GRAM`}
+          text="One-time verification fee from your TON wallet."
         >
-          <div className="mt-5 rounded-lg border border-border bg-background p-4 text-left text-sm">
-            <Line label="Fee" value={`${WITHDRAWAL_FEE} GRAM`} />
+          <div className="mt-4 rounded-xl border border-border bg-background/70 p-3.5 text-left text-sm">
+            <Line label="Verification fee" value={`${WITHDRAWAL_FEE} GRAM`} />
             <Line label="Wallet" value={address ? shortAddress(address) : "Not connected"} />
           </div>
           {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
@@ -399,13 +430,13 @@ function WithdrawSheet({
       )}
 
       {check.nextStep === "ads" && (
-        <StepBody icon={<Tv className="h-6 w-6" />} title={`Watch ${WITHDRAWAL_ADS} ads`} text="Next step before invites.">
-          <div className="mt-5 rounded-lg border border-border bg-background p-5">
-            <p className="text-4xl font-extrabold tabular-nums">
+        <StepBody icon={<Tv className="h-5 w-5" />} title={`Watch ${WITHDRAWAL_ADS} ads`} text="Complete the ad check to unlock the final step.">
+          <div className="mt-4 rounded-xl border border-border bg-background/70 p-4">
+            <p className="font-display text-3xl font-bold tabular-nums">
               {adsWatched} <span className="text-muted-foreground">/ {WITHDRAWAL_ADS}</span>
             </p>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted">
-              <div className="h-full rounded-full bg-peach-gradient" style={{ width: `${Math.min(100, (adsWatched / WITHDRAWAL_ADS) * 100)}%` }} />
+            <div className="stone-progress mt-3">
+              <div style={{ width: `${Math.min(100, (adsWatched / WITHDRAWAL_ADS) * 100)}%` }} />
             </div>
           </div>
           {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
@@ -424,43 +455,40 @@ function WithdrawSheet({
 
       {check.nextStep === "invites" && (
         <StepBody
-          icon={<Users className="h-6 w-6" />}
+          icon={<Users className="h-5 w-5" />}
           title={`Invite ${WITHDRAWAL_REFERRALS} friends or buy a server`}
           text="A friend counts only after they withdraw."
         >
-          <div className="mt-5 rounded-lg border border-border bg-background p-5">
-            <p className="text-xs font-semibold tracking-[0.2em] text-muted-foreground">INVITES</p>
-            <p className="mt-1 text-4xl font-extrabold tabular-nums">
+          <div className="mt-4 rounded-xl border border-border bg-background/70 p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Qualified Invites</p>
+            <p className="mt-1 font-display text-3xl font-bold tabular-nums">
               {referrals} <span className="text-muted-foreground">/ {WITHDRAWAL_REFERRALS}</span>
             </p>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted">
-              <div
-                className="h-full rounded-full bg-peach-gradient"
-                style={{ width: `${Math.min(100, (referrals / WITHDRAWAL_REFERRALS) * 100)}%` }}
-              />
+            <div className="stone-progress mt-3">
+              <div style={{ width: `${Math.min(100, (referrals / WITHDRAWAL_REFERRALS) * 100)}%` }} />
             </div>
-            <p className="mt-4 font-semibold text-accent">
+            <p className="mt-3 text-xs font-semibold text-accent">
               {WITHDRAWAL_REFERRALS - referrals} more to unlock withdrawals
             </p>
           </div>
           <Link
             to="/refer"
             onClick={onClose}
-            className="mt-5 flex h-14 w-full items-center justify-center gap-1 rounded-full bg-peach-gradient text-lg font-bold text-primary-foreground shadow-peach"
+            className="mt-4 flex h-12 w-full items-center justify-center gap-1 rounded-xl bg-peach-gradient font-display text-sm font-bold text-primary-foreground shadow-peach"
           >
             Get my invite link <ChevronRight className="h-5 w-5" />
           </Link>
-          <Button asChild variant="outline" className="mt-3 h-12 w-full"><Link to="/servers" onClick={onClose}>Buy a server · from 1 TON <ChevronRight /></Link></Button>
+          <Button asChild variant="outline" className="mt-2.5 h-11 w-full rounded-xl font-display text-sm"><Link to="/servers" onClick={onClose}>Buy a server · from 1 TON <ChevronRight className="h-4 w-4" /></Link></Button>
         </StepBody>
       )}
 
       {check.nextStep === "balance" && (
         <StepBody
-          icon={<ArrowDownUp className="h-6 w-6" />}
+          icon={<ArrowDownUp className="h-5 w-5" />}
           title={`No ${asset} balance yet`}
-          text="Mine first. No minimum withdrawal."
+          text="Mine first to build your withdrawable balance."
         >
-          <Link to="/" onClick={onClose} className="mt-5 block font-bold text-accent">Back to mining</Link>
+          <Link to="/" onClick={onClose} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-secondary font-display text-sm font-bold text-foreground">Back to mining</Link>
         </StepBody>
       )}
 
@@ -489,10 +517,10 @@ function StepBody({
   children: ReactNode;
 }) {
   return (
-    <div className="mt-6 text-center">
-      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-muted text-peach">{icon}</span>
-      <p className="mt-5 text-2xl font-extrabold">{title}</p>
-      <p className="mx-auto mt-2 max-w-xs text-muted-foreground">{text}</p>
+    <div className="mt-4 rounded-2xl border border-border bg-card p-4 text-center">
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/25">{icon}</span>
+      <p className="mt-3 font-display text-lg font-bold">{title}</p>
+      <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">{text}</p>
       {children}
     </div>
   );
@@ -521,7 +549,7 @@ function PrimaryButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="mt-5 flex h-14 w-full items-center justify-center gap-1 rounded-full bg-peach-gradient text-lg font-bold text-primary-foreground shadow-peach transition active:scale-[0.98] disabled:opacity-60"
+      className="mt-4 flex h-12 w-full items-center justify-center gap-1 rounded-xl bg-peach-gradient font-display text-sm font-bold text-primary-foreground shadow-peach transition active:scale-[0.98] disabled:opacity-60"
     >
       {children}
     </Button>
