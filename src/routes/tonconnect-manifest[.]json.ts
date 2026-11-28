@@ -13,7 +13,7 @@ export const Route = createFileRoute("/tonconnect-manifest.json")({
             name: "STONE Miner",
             iconUrl: `${origin}/stone-icon.png`,
           },
-          { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" } },
+          { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" } },
         );
       },
     },

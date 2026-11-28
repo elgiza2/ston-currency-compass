@@ -21,5 +21,5 @@
 - [x] Update /start app link and request publication of the completed changes
 - [x] Remove emoji from the /start message and its buttons
 - [x] Update the /start message image to the new purple and pink artwork
-- [ ] Fix the wallet connection problem reported from the TON Keeper screenshot
+- [x] Fix the wallet connection problem reported from the TON Keeper screenshot
 - [x] Point the wallet manifest at the published site (preview hosts answer 401/403 to wallets)
