@@ -105,7 +105,6 @@ function ServersPage() {
       <span className="rounded-full border border-border bg-card px-4 py-1 text-xs font-bold tabular-nums text-muted-foreground">{page + 1} / 10</span>
       <Button variant="outline" size="icon" className="rounded-xl" aria-label="Next servers" disabled={page === 9} onClick={() => setPage((p) => p + 1)}><ChevronRight /></Button>
     </div>
-    <p className="mt-5 text-xs text-muted-foreground">Purchases saved locally, not verified. Real payouts unavailable; rewards are not guaranteed returns.</p>
     <Dialog open={selected != null && !modalOpen} onOpenChange={(open) => { if (!open && !busy) setSelectedId(null); }}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto" onInteractOutside={(event) => { if (busy) event.preventDefault(); }}>
         <DialogTitle>{submitted ? "Transaction submitted" : selected?.name}</DialogTitle>

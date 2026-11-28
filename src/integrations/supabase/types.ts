@@ -2182,6 +2182,140 @@ export type Database = {
         }
         Relationships: []
       }
+      stone_players: {
+        Row: {
+          created_at: string
+          first_name: string
+          referrer_id: number | null
+          telegram_id: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          first_name?: string
+          referrer_id?: number | null
+          telegram_id: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          first_name?: string
+          referrer_id?: number | null
+          telegram_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stone_players_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+        ]
+      }
+      stone_referral_rewards: {
+        Row: {
+          coin_price_usd: number | null
+          created_at: string
+          credited_at: string | null
+          invitee_id: number
+          inviter_id: number
+          reward_usd: number
+          stone_amount: number | null
+          updated_at: string
+          withdrawal_id: string
+        }
+        Insert: {
+          coin_price_usd?: number | null
+          created_at?: string
+          credited_at?: string | null
+          invitee_id: number
+          inviter_id: number
+          reward_usd?: number
+          stone_amount?: number | null
+          updated_at?: string
+          withdrawal_id: string
+        }
+        Update: {
+          coin_price_usd?: number | null
+          created_at?: string
+          credited_at?: string | null
+          invitee_id?: number
+          inviter_id?: number
+          reward_usd?: number
+          stone_amount?: number | null
+          updated_at?: string
+          withdrawal_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stone_referral_rewards_invitee_id_fkey"
+            columns: ["invitee_id"]
+            isOneToOne: true
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+          {
+            foreignKeyName: "stone_referral_rewards_inviter_id_fkey"
+            columns: ["inviter_id"]
+            isOneToOne: false
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+          {
+            foreignKeyName: "stone_referral_rewards_withdrawal_id_fkey"
+            columns: ["withdrawal_id"]
+            isOneToOne: true
+            referencedRelation: "stone_verified_withdrawals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stone_verified_withdrawals: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          destination: string
+          id: string
+          telegram_id: number
+          transaction_hash: string
+          updated_at: string
+          verified_at: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency: string
+          destination: string
+          id?: string
+          telegram_id: number
+          transaction_hash: string
+          updated_at?: string
+          verified_at: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          destination?: string
+          id?: string
+          telegram_id?: number
+          transaction_hash?: string
+          updated_at?: string
+          verified_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stone_verified_withdrawals_telegram_id_fkey"
+            columns: ["telegram_id"]
+            isOneToOne: false
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean
@@ -4642,6 +4776,14 @@ export type Database = {
       purge_old_email_bodies: { Args: { p_days?: number }; Returns: number }
       seed_welcome_mail: {
         Args: { _account: string; _addr: string; _full: string; _uid: string }
+        Returns: undefined
+      }
+      stone_referral_summary: {
+        Args: { p_coin_price?: number; p_id: number }
+        Returns: Json
+      }
+      stone_register: {
+        Args: { p_first: string; p_id: number; p_referrer?: number }
         Returns: undefined
       }
       talon_action: {

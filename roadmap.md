@@ -23,3 +23,5 @@
 - [x] Update the /start message image to the new purple and pink artwork
 - [x] Fix the wallet connection problem reported from the TON Keeper screenshot
 - [x] Point the wallet manifest at the published site (preview hosts answer 401/403 to wallets)
+- [x] Remove the requested withdrawal-terms and disclaimer text from /start and the servers page
+- [x] Create dedicated STONE database tables (stone_players, stone_verified_withdrawals, stone_referral_rewards) and switch server functions to them

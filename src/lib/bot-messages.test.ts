@@ -5,8 +5,6 @@ import {
   REFERRAL_USD,
   TASK_USD,
   WELCOME_USD,
-  WITHDRAWAL_FEE,
-  WITHDRAWAL_REFERRALS,
 } from "./mining";
 
 /** Pictographs, dingbats and variation selectors: none of these may reach the bot. */
@@ -22,10 +20,11 @@ describe("start message", () => {
     expect(text).toContain(`$${REFERRAL_USD} each`);
   });
 
-  it("states the withdrawal terms: fee and 3 invites", () => {
+  it("keeps the withdrawal line concise without the removed terms or disclaimer", () => {
     const { text } = buildStartMessage("Omar", null);
-    expect(text).toContain(`${WITHDRAWAL_FEE} GRAM fee`);
-    expect(text).toContain(`invite ${WITHDRAWAL_REFERRALS} friends`);
+    expect(text).toContain(`Withdraw ${COIN_SYMBOL} or GRAM anytime`);
+    expect(text).not.toContain("no minimum");
+    expect(text).not.toContain("On-chain payouts are not enabled yet");
   });
 
   it("greets the user by name and escapes markup", () => {
