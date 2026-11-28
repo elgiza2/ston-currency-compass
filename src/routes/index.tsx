@@ -7,7 +7,7 @@ import { UserHeader } from "@/components/gram/UserHeader";
 import { Button } from "@/components/ui/button";
 import { useMining } from "@/hooks/use-mining";
 import { formatUsd, GRAM_SWAP_URL, pricesQuery } from "@/lib/gram-price";
-import { COIN_SYMBOL, dailyMiningCap, nextSessionReward, REFERRAL_USD, SESSION_MS, sessionProgress, usdToCoins, WELCOME_USD } from "@/lib/mining";
+import { COIN_SYMBOL, dailyMiningCap, nextSessionReward, REFERRAL_USD, TASK_USD, SESSION_MS, sessionProgress, WELCOME_USD } from "@/lib/mining";
 import { haptic } from "@/lib/telegram";
 
 export const Route = createFileRoute("/")({
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { data: prices } = useSuspenseQuery(pricesQuery);
-  const { state, now, ready, start, claim, claimWelcomeGift } = useMining();
+  const { state, now, start, claim } = useMining();
   const progress = sessionProgress(state, now);
   const mining = state.sessionStartedAt != null;
   const done = mining && progress >= 1;
@@ -33,7 +33,6 @@ function HomePage() {
   const usd = prices.coin != null ? liveCoins * prices.coin : null;
   const minedToday = state.minedDay === new Date(now || Date.now()).toISOString().slice(0, 10) ? state.minedToday : 0;
   const remainingMs = mining ? Math.max(0, SESSION_MS - (now - (state.sessionStartedAt ?? now))) : 0;
-  const welcomeCoins = usdToCoins(WELCOME_USD, prices.coin);
   const dailyCap = dailyMiningCap(state);
   const onMainButton = () => { haptic("medium"); if (done) claim(); else if (!mining) start(); };
 
@@ -111,10 +110,8 @@ function HomePage() {
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">Welcome Gift</p>
             <h2 className="mt-0.5 text-lg font-bold">${WELCOME_USD} in {COIN_SYMBOL}</h2>
-            {ready && !state.welcomeClaimed ? (
-              <Button variant="link" className="mt-1 h-auto p-0 text-xs font-semibold text-accent" disabled={welcomeCoins <= 0} onClick={() => { haptic("heavy"); claimWelcomeGift(welcomeCoins); }}>
-                Claim gift <ArrowUpRight className="h-3.5 w-3.5" />
-              </Button>
+            {!state.welcomeClaimed ? (
+              <p className="mt-1 text-xs text-muted-foreground">Waiting for live price…</p>
             ) : (
               <Link to="/wallet" className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
                 Open wallet <ArrowUpRight className="h-3 w-3" />
@@ -151,7 +148,7 @@ function HomePage() {
 
         <div className="stone-surface flex items-center justify-between px-5 py-3.5 text-xs text-muted-foreground" data-enter>
           <span className="inline-flex items-center gap-2"><Cpu className="h-4 w-4 text-accent" /> Automated 2h mining sessions</span>
-          <Link to="/tasks" className="font-semibold text-accent">Earn +$3 / task</Link>
+          <Link to="/tasks" className="font-semibold text-accent">Earn +${TASK_USD} / task</Link>
         </div>
       </div>
     </section>

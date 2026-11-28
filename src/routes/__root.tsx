@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/stone-icon.png", type: "image/png" },
     ],
     scripts: [{ src: "https://telegram.org/js/telegram-web-app.js?59" }],
   }),

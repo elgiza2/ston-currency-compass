@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { GramMark } from "./GramMark";
+import coin from "@/assets/stone/coin.png.asset.json";
 
 /** Big metallic GRAM coin. `active` adds a slow spin to the ticked ring. */
 export function GramCoin({ active = false, className }: { active?: boolean; className?: string }) {
@@ -10,7 +10,7 @@ export function GramCoin({ active = false, className }: { active?: boolean; clas
         <div className={cn("coin-ticks absolute inset-0 rounded-full", active && "animate-coin-spin")} />
         <div className="coin-core relative flex h-full w-full items-center justify-center rounded-full ring-1 ring-peach/25">
           <div className="absolute inset-[4%] rounded-full ring-1 ring-peach/10" />
-          <GramMark className="w-[44%] text-peach drop-shadow-[0_6px_18px_color-mix(in_oklab,var(--peach)_35%,transparent)]" />
+          <img src={coin.url} alt="STONE octagonal STON coin" className="h-full w-full rounded-full object-cover" />
         </div>
       </div>
     </div>

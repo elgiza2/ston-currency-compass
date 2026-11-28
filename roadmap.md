@@ -9,9 +9,11 @@
 - [x] Redesign all 5 pages with Obsidian Stone & Molten Gold aesthetic
 - [x] Replace Play Talon with Mikasa & Nors tasks in English and keep all app UI in English
 - [x] Update welcome gift to $72 and verification/withdrawal fee to 0.3 GRAM
-- [x] Run unit tests, check build, verify all 5 screens visually, and commit- [ ] Automatically credit the $72 welcome balance once at live prices
+- [x] Run unit tests, check build, verify all 5 screens visually, and commit
+- [ ] Automatically credit the $72 welcome balance once at live prices
 - [ ] Replace STONE imagery and shared icons
-- [ ] Raise task and referral rewards (waiting for amounts)
+- [ ] Raise task and referral rewards to $5 and $7
 - [ ] Repair and verify Telegram /start and database registration
 - [ ] Run tests and verify the updated app
 - [ ] Set each task reward to $5 and each qualified referral reward to $7
+- [ ] Update /start message with new image and automatic welcome credit

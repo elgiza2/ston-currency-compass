@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { ClipboardCheck, Cpu, Users, Wallet } from "lucide-react";
+import { ListChecks, Server, UserRoundPlus, WalletCards } from "lucide-react";
 import type { ReactNode } from "react";
 import { GramMark } from "./GramMark";
 
 const items: { to: "/" | "/tasks" | "/refer" | "/wallet" | "/servers"; label: string; icon: ReactNode; dot?: boolean }[] = [
   { to: "/", label: "Home", icon: <GramMark className="h-5 w-5" /> },
-  { to: "/tasks", label: "Tasks", icon: <ClipboardCheck className="h-5 w-5" />, dot: true },
-  { to: "/refer", label: "Refer", icon: <Users className="h-5 w-5" /> },
-  { to: "/servers", label: "Servers", icon: <Cpu className="h-5 w-5" /> },
-  { to: "/wallet", label: "Wallet", icon: <Wallet className="h-5 w-5" />, dot: true },
+  { to: "/tasks", label: "Tasks", icon: <ListChecks className="h-5 w-5" />, dot: true },
+  { to: "/refer", label: "Refer", icon: <UserRoundPlus className="h-5 w-5" /> },
+  { to: "/servers", label: "Servers", icon: <Server className="h-5 w-5" /> },
+  { to: "/wallet", label: "Wallet", icon: <WalletCards className="h-5 w-5" />, dot: true },
 ];
 
 export function BottomNav() {

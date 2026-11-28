@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { pricesQuery } from "@/lib/gram-price";
 import {
   claimSession,
   claimWelcome,
+  creditWelcomeBalance,
   completeTask,
   convertCoins,
   initialMiningState,
@@ -24,6 +27,7 @@ const load = (): MiningState => {
 
 /** Local game state (read after hydration). */
 export const useMining = () => {
+  const { data: prices } = useQuery(pricesQuery);
   const [state, setState] = useState<MiningState>(() => initialMiningState(0));
   const [now, setNow] = useState(0);
   const [ready, setReady] = useState(false);
@@ -44,6 +48,11 @@ export const useMining = () => {
       /* ignore */
     }
   }, [state, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    setState((s) => creditWelcomeBalance(s, prices?.coin ?? null));
+  }, [ready, prices?.coin]);
 
   const start = useCallback(() => setState((s) => startSession(s, Date.now())), []);
   const claim = useCallback(() => setState((s) => claimSession(s, Date.now())), []);

@@ -3,6 +3,7 @@ import {
   COIN_SYMBOL,
   checkWithdrawal,
   claimWelcome,
+  creditWelcomeBalance,
   coinsToGram,
   convertCoins,
   initialMiningState,
@@ -93,10 +94,19 @@ describe("purchased servers", () => {
 });
 
 describe("rewards", () => {
-  it("prices the welcome gift at $72, tasks at $3 and referrals at $4", () => {
+  it("prices the welcome gift at $72", () => {
     expect(WELCOME_USD).toBe(72);
-    expect(TASK_USD).toBe(3);
-    expect(REFERRAL_USD).toBe(4);
+  });
+
+  it("pays $5 per task", () => expect(TASK_USD).toBe(5));
+  it("pays $7 per qualified referral", () => expect(REFERRAL_USD).toBe(7));
+  it("automatically credits $72 once at the live price", () => {
+    const state = initialMiningState(0);
+    expect(creditWelcomeBalance(state, null)).toBe(state);
+    const credited = creditWelcomeBalance(state, 2);
+    expect(credited.coins).toBe(36);
+    expect(credited.welcomeClaimed).toBe(true);
+    expect(creditWelcomeBalance(credited, 1).coins).toBe(36);
   });
 
   it("pays USD rewards in coins at the live price", () => {

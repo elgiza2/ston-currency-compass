@@ -11,8 +11,8 @@ export const DAILY_FREE_CAP = 2.5; // COIN per day without servers
 
 // Rewards are priced in USD and paid in COIN at the live price.
 export const WELCOME_USD = 72;
-export const TASK_USD = 3;
-export const REFERRAL_USD = 4;
+export const TASK_USD = 5;
+export const REFERRAL_USD = 7;
 
 export const MIN_WITHDRAWAL = 0; // No minimum for either STON or GRAM; a positive balance is required.
 export const WITHDRAWAL_FEE = 0.3; // GRAM, paid by the user first
@@ -110,6 +110,10 @@ export const claimWelcome = (state: MiningState, coins: number): MiningState =>
   state.welcomeClaimed || coins <= 0
     ? state
     : { ...state, welcomeClaimed: true, coins: round(state.coins + coins) };
+
+/** Wait for a real price before automatically crediting the welcome balance once. */
+export const creditWelcomeBalance = (state: MiningState, coinUsd: number | null): MiningState =>
+  claimWelcome(state, usdToCoins(WELCOME_USD, coinUsd));
 
 export const completeTask = (state: MiningState, taskId: string, coins: number): MiningState => {
   if (state.completedTasks.includes(taskId) || coins <= 0) return state;
