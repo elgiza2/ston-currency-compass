@@ -54,8 +54,8 @@ export const haptic = (style: "light" | "medium" | "heavy" = "light") => {
 export const openTelegramLink = (url: string) => {
   const app = getWebApp() as (TgWebApp & { openTelegramLink?: (u: string) => void; openLink?: (u: string) => void }) | null;
   try {
-    if (app?.openTelegramLink && url.startsWith("https://t.me/")) return app.openTelegramLink(url);
-    if (app?.openLink) return app.openLink(url);
+    if (app?.initData && app.openTelegramLink && url.startsWith("https://t.me/")) return app.openTelegramLink(url);
+    if (app?.initData && app.openLink) return app.openLink(url);
   } catch {
     /* fall through */
   }
