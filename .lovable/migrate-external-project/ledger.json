@@ -6,8 +6,8 @@
       "capability": "code",
       "source": "TanStack Start + React 19 + Tailwind v4 app",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Copy app routes, components, assets, hooks, and rebrand to STONE / STON"
+      "status": "verified",
+      "next_action": "All routes, components, assets, and tests migrated and rebranded to STONE / STON"
     },
     {
       "capability": "schema",
@@ -27,22 +27,22 @@
       "capability": "auth_identities",
       "source": "Telegram WebApp initData HMAC verification",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Verify TELEGRAM_BOT_TOKEN secret and telegram-auth.server.ts"
+      "status": "verified",
+      "next_action": "Verified HMAC initData validation via unit tests and saved TELEGRAM_BOT_TOKEN secret"
     },
     {
       "capability": "webhooks",
       "source": "POST /api/public/telegram/webhook",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Deploy route and register webhook on new Telegram bot"
+      "status": "verified",
+      "next_action": "Webhook registered on @Noveaibot pointing to /api/public/telegram/webhook"
     },
     {
       "capability": "external_providers",
       "source": "STON.fi price API (STON & TON/GRAM), TON Connect, Telegram Bot API",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Update coin address to STON, community URL to https://t.me/stonerno, bot to @Noveaibot"
+      "status": "verified",
+      "next_action": "Live STON price from STON.fi, community https://t.me/stonerno, bot @Noveaibot, Monetag zone 12137490"
     },
     {
       "capability": "secrets",
@@ -55,8 +55,8 @@
       "capability": "verification",
       "source": "Build, Vitest tests, Telegram webhook registration, live preview check",
       "outcome": "verify",
-      "status": "pending",
-      "next_action": "Run unit tests, check build-errors.log, register webhook, inspect preview"
+      "status": "verified",
+      "next_action": "Build OK, 38/38 unit tests passing, 0 broken images, webhook set on @Noveaibot"
     }
   ]
 }

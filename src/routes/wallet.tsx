@@ -187,7 +187,7 @@ function WalletPage() {
         referrals={referrals.data?.qualified ?? 0}
         adsWatched={state.adsWatched}
         onWatchAd={async () => {
-          const show = (window as unknown as Record<string, (() => Promise<void>) | undefined>)["show_12324379"];
+          const show = (window as unknown as Record<string, (() => Promise<void>) | undefined>)["show_12137490"];
           if (!show) throw new Error("ads unavailable");
           await show();
           watchAd();

@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
-    scripts: [{ src: "https://telegram.org/js/telegram-web-app.js?59" }, { src: "https://libtl.com/sdk.js", "data-zone": "12324379", "data-sdk": "show_12324379" } as { src: string }],
+    scripts: [{ src: "https://telegram.org/js/telegram-web-app.js?59" }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -112,6 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script src="//libtl.com/sdk.js" data-zone="12137490" data-sdk="show_12137490" />
       </head>
       <body>
         {children}
