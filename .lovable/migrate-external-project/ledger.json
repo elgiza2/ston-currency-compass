@@ -1,0 +1,62 @@
+{
+  "source": "github",
+  "repository": "https://github.com/elgiza2/repo-awaiting-cues.git",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start + React 19 + Tailwind v4 app",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Copy app routes, components, assets, hooks, and rebrand to STONE / STON"
+    },
+    {
+      "capability": "schema",
+      "source": "Supabase tables gemston_players, gemston_verified_withdrawals, gemston_referral_rewards and RPCs",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Already present in linked Supabase database"
+    },
+    {
+      "capability": "records",
+      "source": "Linked Supabase database",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Using existing linked database tables without modifying live rows"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Telegram WebApp initData HMAC verification",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Verify TELEGRAM_BOT_TOKEN secret and telegram-auth.server.ts"
+    },
+    {
+      "capability": "webhooks",
+      "source": "POST /api/public/telegram/webhook",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Deploy route and register webhook on new Telegram bot"
+    },
+    {
+      "capability": "external_providers",
+      "source": "STON.fi price API (STON & TON/GRAM), TON Connect, Telegram Bot API",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Update coin address to STON, community URL to https://t.me/stonerno, bot to @Noveaibot"
+    },
+    {
+      "capability": "secrets",
+      "source": "TELEGRAM_BOT_TOKEN",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Stored securely via secrets--set_secret"
+    },
+    {
+      "capability": "verification",
+      "source": "Build, Vitest tests, Telegram webhook registration, live preview check",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Run unit tests, check build-errors.log, register webhook, inspect preview"
+    }
+  ]
+}
