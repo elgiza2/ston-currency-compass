@@ -23,15 +23,6 @@ export type BotButton = ({ text: string; web_app: { url: string } } | { text: st
 };
 export type BotKeyboard = BotButton[][];
 
-// Verified IDs from Telegram's MajorEmojis sticker set, with native emoji fallbacks.
-const major = {
-  coin: ["4918300654197277832", "🪙"],
-  gift: ["4965219701572503640", "💰"],
-  task: ["4924700194123023462", "✔️"],
-  friends: ["4976940882071651344", "🤝"],
-  launch: ["5145427681680032825", "🚀"],
-} as const;
-const emoji = (kind: keyof typeof major) => `<tg-emoji emoji-id="${major[kind][0]}">${major[kind][1]}</tg-emoji>`;
 export const welcomePhotoUrl = new URL(welcomeAsset.url, MINI_APP_URL).href;
 export const withoutCustomEmoji = (text: string) => text.replace(/<tg-emoji emoji-id="\d+">(.*?)<\/tg-emoji>/g, "$1");
 export const withoutButtonEmoji = (keyboard: BotKeyboard): BotKeyboard =>
@@ -58,19 +49,19 @@ export const buildStartMessage = (firstName: string, referrerId: number | null, 
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
 
   const lines = [
-    `${emoji("gift")} Welcome to STONE Miner${name}!`,
+    `Welcome to STONE Miner${name}!`,
     "",
     `Your $${WELCOME_USD} welcome gift in ${COIN_SYMBOL} is credited automatically when you open the app.`,
     "",
-    `${emoji("coin")} Mine ${COIN_SYMBOL} · one session runs 2 hours`,
-    `${emoji("task")} Complete tasks · $${TASK_USD} each`,
-    `${emoji("friends")} Invite friends · $${REFERRAL_USD} each`,
+    `Mine ${COIN_SYMBOL} · one session runs 2 hours`,
+    `Complete tasks · $${TASK_USD} each`,
+    `Invite friends · $${REFERRAL_USD} each`,
     `Withdraw ${COIN_SYMBOL} or GRAM anytime · no minimum. Pay the ${WITHDRAWAL_FEE} GRAM fee, watch ${WITHDRAWAL_ADS} ads, then invite ${WITHDRAWAL_REFERRALS} friends who withdraw (or buy a server).`,
     `In-app rewards at live prices. On-chain payouts are not enabled yet.`,
   ];
 
   if (referrerId != null) {
-    lines.push("", `🤝 You joined through a friend's invite — they earn $${REFERRAL_USD} after your first confirmed withdrawal.`);
+    lines.push("", `You joined through a friend's invite — they earn $${REFERRAL_USD} after your first confirmed withdrawal.`);
   }
 
   lines.push("", "Tap Open the app and start mining.");
@@ -78,14 +69,14 @@ export const buildStartMessage = (firstName: string, referrerId: number | null, 
   return {
     text: `<b>${lines.join("\n")}</b>`,
     keyboard: [
-      [{ text: "Open the app", style: "success", icon_custom_emoji_id: major.launch[0], web_app: { url: MINI_APP_URL } }],
-      [{ text: "Join the community", style: "primary", icon_custom_emoji_id: major.friends[0], url: COMMUNITY_URL }],
-      [{ text: "Invite friends", style: "primary", icon_custom_emoji_id: major.coin[0], url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
+      [{ text: "Open the app", style: "success", web_app: { url: MINI_APP_URL } }],
+      [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
+      [{ text: "Invite friends", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
     ],
     fallbackKeyboard: [
-      [{ text: "🚀 Open the app", style: "success", url: MINI_APP_URL }],
-      [{ text: "🤝 Join the community", style: "primary", url: COMMUNITY_URL }],
-      [{ text: "🪙 Invite friends", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
+      [{ text: "Open the app", style: "success", url: MINI_APP_URL }],
+      [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
+      [{ text: "Invite friends", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
     ],
   };
 };
@@ -93,7 +84,7 @@ export const buildStartMessage = (firstName: string, referrerId: number | null, 
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
   text: `Send <b>/start</b> to open STONE Miner, or tap the button below.`,
-  keyboard: [[{ text: "🚀 Open the app", style: "success", web_app: { url: MINI_APP_URL } }]],
+  keyboard: [[{ text: "Open the app", style: "success", web_app: { url: MINI_APP_URL } }]],
 });
 
 export const channelPosts = [

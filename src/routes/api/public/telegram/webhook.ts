@@ -99,7 +99,7 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         if (update?.callback_query?.id) {
           await callTelegram(token, "answerCallbackQuery", {
             callback_query_id: update.callback_query.id,
-            text: "Open the app to keep mining ⛏",
+            text: "Open the app to keep mining",
           });
           return Response.json({ ok: true });
         }

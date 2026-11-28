@@ -9,8 +9,11 @@ import {
   WITHDRAWAL_REFERRALS,
 } from "./mining";
 
+/** Pictographs, dingbats and variation selectors: none of these may reach the bot. */
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
+
 describe("start message", () => {
-  it("names the $72 welcome gift, the $3 task and the $4 referral in STON", () => {
+  it("names the welcome gift, the task reward and the referral reward in STON", () => {
     const { text } = buildStartMessage("Omar", null);
     expect(text).toContain("STONE Miner");
     expect(text).toContain(COIN_SYMBOL);
@@ -47,6 +50,23 @@ describe("start message", () => {
 
   it("keeps the fallback hint short", () => {
     expect(buildHintMessage().text).toContain("/start");
+  });
+
+  it("carries no emoji in the start text, either keyboard, or the hint", () => {
+    const { text, keyboard, fallbackKeyboard } = buildStartMessage("Omar", 42);
+    expect(text).not.toMatch(EMOJI);
+    expect(text).not.toContain("tg-emoji");
+    for (const kb of [keyboard, fallbackKeyboard]) {
+      for (const row of kb) {
+        for (const button of row) {
+          expect(button.text).not.toMatch(EMOJI);
+          expect(button).not.toHaveProperty("icon_custom_emoji_id");
+        }
+      }
+    }
+    const hint = buildHintMessage();
+    expect(hint.text).not.toMatch(EMOJI);
+    for (const row of hint.keyboard) for (const button of row) expect(button.text).not.toMatch(EMOJI);
   });
 });
 
