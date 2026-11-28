@@ -1,9 +1,35 @@
 import { describe, expect, it } from "vitest";
-import { TON_MANIFEST_URL, tonManifestUrl } from "./tonconnect";
+import { PUBLISHED_APP_ORIGIN, TON_MANIFEST_URL, tonManifestUrl } from "./tonconnect";
 
 describe("wallet manifest", () => {
-  it("uses the accessible manifest URL rather than a private preview host", () => {
+  it("points wallets at the published site, which answers 200", () => {
+    expect(TON_MANIFEST_URL).toBe("https://ston-currency-compass.lovable.app/tonconnect-manifest.json");
+    expect(PUBLISHED_APP_ORIGIN).toBe("https://ston-currency-compass.lovable.app");
     expect(tonManifestUrl()).toBe(TON_MANIFEST_URL);
-    expect(tonManifestUrl()).toMatch(/^https:\/\/.*\/tonconnect-manifest\.json$/);
+  });
+
+  it("serves the manifest from the current origin when that host is public", () => {
+    const original = window.location;
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: { ...original, host: "ston-currency-compass.lovable.app", origin: "https://ston-currency-compass.lovable.app" },
+    });
+    expect(tonManifestUrl()).toBe("https://ston-currency-compass.lovable.app/tonconnect-manifest.json");
+    Object.defineProperty(window, "location", { configurable: true, value: original });
+  });
+
+  it("falls back to the published site on a private preview host", () => {
+    const original = window.location;
+    for (const host of [
+      "project--0efdfcf8-93c3-4fc3-83bd-f0fa8eeb063b-dev.lovable.app",
+      "id-preview--0efdfcf8-93c3-4fc3-83bd-f0fa8eeb063b.lovable.app",
+    ]) {
+      Object.defineProperty(window, "location", {
+        configurable: true,
+        value: { ...original, host, origin: `https://${host}` },
+      });
+      expect(tonManifestUrl()).toBe(TON_MANIFEST_URL);
+    }
+    Object.defineProperty(window, "location", { configurable: true, value: original });
   });
 });

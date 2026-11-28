@@ -7,7 +7,12 @@ export const Route = createFileRoute("/tonconnect-manifest.json")({
       GET: async ({ request }) => {
         const origin = new URL(request.url).origin;
         return Response.json(
-          { url: origin, name: "STONE Miner", iconUrl: `${origin}/stone-icon.png` },
+          {
+            "ton-connect-manifest-version": "2.0.0",
+            url: origin,
+            name: "STONE Miner",
+            iconUrl: `${origin}/stone-icon.png`,
+          },
           { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" } },
         );
       },
