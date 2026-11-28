@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 /** GRAM is the native TON asset on STON.fi; STON is the in-game coin's market. */
 const STON_ASSET = "https://api.ston.fi/v1/assets/";
@@ -37,9 +37,21 @@ export const fetchPrices = async (): Promise<Prices> => {
 export const pricesQuery = queryOptions({
   queryKey: ["prices"],
   queryFn: fetchPrices,
-  refetchInterval: 15_000,
-  staleTime: 10_000,
+  refetchInterval: 30_000,
+  staleTime: 60_000,
+  refetchOnMount: false,
+  refetchOnWindowFocus: false,
 });
+
+/** Uses the SSR-serialized loader prices on first paint to avoid hydration mismatches and page flashes. */
+export const usePrices = (initialData: Prices): Prices => {
+  const { data } = useQuery({
+    ...pricesQuery,
+    initialData,
+    initialDataUpdatedAt: initialData.updatedAt,
+  });
+  return data;
+};
 
 export const formatUsd = (value: number) =>
   `$${value.toLocaleString("en-US", {

@@ -1,4 +1,3 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
 import { ArrowDownUp, ArrowUpRight, Check, ChevronRight, Info, Loader2, ShieldCheck, Tv, Users, Wallet, X } from "lucide-react";
@@ -10,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { useMining } from "@/hooks/use-mining";
 import { useReferrals } from "@/hooks/use-referrals";
-import { formatUsd, pricesQuery } from "@/lib/gram-price";
+import { formatUsd, pricesQuery, usePrices } from "@/lib/gram-price";
 import {
   checkWithdrawal,
   WITHDRAWAL_ADS,
@@ -39,7 +38,7 @@ export const Route = createFileRoute("/wallet")({
 });
 
 function WalletPage() {
-  const { data: prices } = useSuspenseQuery(pricesQuery);
+  const prices = usePrices(Route.useLoaderData());
   const { state, convert, markFeePaid, watchAd } = useMining();
   const referrals = useReferrals();
   const [tonConnectUI] = useTonConnectUI();
@@ -430,7 +429,7 @@ function WithdrawSheet({
       )}
 
       {check.nextStep === "ads" && (
-        <StepBody icon={<Tv className="h-5 w-5" />} title={`Watch ${WITHDRAWAL_ADS} ads`} text="Complete the ad check to unlock the final step.">
+        <StepBody icon={<Tv className="h-5 w-5" />} title={`Watch ${WITHDRAWAL_ADS} ads`} text="Final step to unlock withdrawals.">
           <div className="mt-4 rounded-xl border border-border bg-background/70 p-4">
             <p className="font-display text-3xl font-bold tabular-nums">
               {adsWatched} <span className="text-muted-foreground">/ {WITHDRAWAL_ADS}</span>
@@ -457,7 +456,7 @@ function WithdrawSheet({
         <StepBody
           icon={<Users className="h-5 w-5" />}
           title={`Invite ${WITHDRAWAL_REFERRALS} friends or buy a server`}
-          text="A friend counts only after they withdraw."
+          text="Complete this before the ads step. A friend counts after they withdraw."
         >
           <div className="mt-4 rounded-xl border border-border bg-background/70 p-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Qualified Invites</p>

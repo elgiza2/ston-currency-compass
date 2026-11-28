@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { pricesQuery } from "@/lib/gram-price";
+import { getTelegramUser } from "@/lib/telegram";
 import {
   claimSession,
   claimWelcome,
@@ -36,9 +37,14 @@ export const useMining = () => {
     setState(load());
     setNow(Date.now());
     setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready || state.sessionStartedAt == null) return;
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [ready, state.sessionStartedAt]);
 
   useEffect(() => {
     if (!ready) return;
@@ -51,7 +57,8 @@ export const useMining = () => {
 
   useEffect(() => {
     if (!ready) return;
-    setState((s) => creditWelcomeBalance(s, prices?.coin ?? null));
+    const telegramId = getTelegramUser()?.id ?? null;
+    setState((s) => creditWelcomeBalance(s, prices?.coin ?? null, telegramId));
   }, [ready, prices?.coin]);
 
   const start = useCallback(() => setState((s) => startSession(s, Date.now())), []);
@@ -68,7 +75,8 @@ export const useMining = () => {
   );
   const markFeePaid = useCallback(() => setState((s) => ({ ...s, feePaid: true })), []);
   const watchAd = useCallback(() => setState((s) => ({ ...s, adsWatched: s.adsWatched + 1 })), []);
+  const dismissWelcomeIntro = useCallback(() => setState((s) => ({ ...s, welcomeIntroSeen: true })), []);
   const recordPurchase = useCallback((serverId: string, boc: string) => setState((s) => recordServerPurchase(s, { serverId, boc, submittedAt: Date.now() })), []);
 
-  return { state, now, ready, start, claim, claimWelcomeGift, completeTaskReward, convert, markFeePaid, recordPurchase, watchAd };
+  return { state, now, ready, start, claim, claimWelcomeGift, completeTaskReward, convert, markFeePaid, recordPurchase, watchAd, dismissWelcomeIntro };
 };

@@ -1,4 +1,3 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Clock, Copy, Gift, Share, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -9,7 +8,7 @@ import { UserHeader } from "@/components/gram/UserHeader";
 import { useMining } from "@/hooks/use-mining";
 import { useReferrals } from "@/hooks/use-referrals";
 import { BOT_URL, inviteLink } from "@/lib/bot";
-import { pricesQuery } from "@/lib/gram-price";
+import { pricesQuery, usePrices } from "@/lib/gram-price";
 import { COIN_SYMBOL, REFERRAL_USD, usdToCoins, WELCOME_USD } from "@/lib/mining";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic, openTelegramLink } from "@/lib/telegram";
@@ -30,7 +29,7 @@ export const Route = createFileRoute("/refer")({
 });
 
 function ReferPage() {
-  const { data: prices } = useSuspenseQuery(pricesQuery);
+  const prices = usePrices(Route.useLoaderData());
   const perFriend = usdToCoins(REFERRAL_USD, prices.coin);
   const { state } = useMining();
   const referrals = useReferrals();

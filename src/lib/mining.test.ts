@@ -1,17 +1,19 @@
 import { describe, expect, it } from "vitest";
 import {
+  accountAgeRewardUsd,
   COIN_SYMBOL,
   checkWithdrawal,
   claimWelcome,
   creditWelcomeBalance,
   coinsToGram,
   convertCoins,
+  estimateTelegramAccountYears,
   initialMiningState,
   MIN_WITHDRAWAL,
+  MIN_WELCOME_USD,
   REFERRAL_USD,
   TASK_USD,
   usdToCoins,
-  WELCOME_USD,
   WITHDRAWAL_FEE,
   WITHDRAWAL_REFERRALS,
   SERVERS,
@@ -36,12 +38,13 @@ describe("withdrawal rules", () => {
   });
 
   it("asks for 3 invites after the fee is paid", () => {
-    expect(checkWithdrawal({ ...ready, referrals: 2 }).nextStep).toBe("invites");
-    expect(checkWithdrawal({ ...ready, referrals: 2 }).allowed).toBe(false);
+    expect(checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).nextStep).toBe("invites");
+    expect(checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).allowed).toBe(false);
   });
 
   it("accepts a purchased server instead of referrals", () => {
     expect(checkWithdrawal({ balance: 0.01, feePaid: true, referrals: 0, adsWatched: 500, purchasedServer: true }).allowed).toBe(true);
+    expect(checkWithdrawal({ balance: 0.01, feePaid: true, referrals: 0, adsWatched: 0, purchasedServer: true }).nextStep).toBe("ads");
     expect(checkWithdrawal({ balance: 0.01, feePaid: true, referrals: 0, adsWatched: 500, purchasedServer: false }).nextStep).toBe("invites");
   });
 
@@ -58,9 +61,9 @@ describe("withdrawal rules", () => {
 });
 
 describe("ads condition", () => {
-  it("requires 500 ads after the fee and before invites", () => {
+  it("requires invites before 500 ads after the fee", () => {
+    expect(checkWithdrawal({ ...ready, referrals: 0, adsWatched: 0 }).nextStep).toBe("invites");
     expect(checkWithdrawal({ ...ready, adsWatched: 499 }).nextStep).toBe("ads");
-    expect(checkWithdrawal({ ...ready, adsWatched: 500, referrals: 0 }).nextStep).toBe("invites");
     expect(checkWithdrawal({ ...ready, feePaid: false, adsWatched: 0 }).nextStep).toBe("fee");
   });
 });
@@ -94,19 +97,27 @@ describe("purchased servers", () => {
 });
 
 describe("rewards", () => {
-  it("prices the welcome gift at $72", () => {
-    expect(WELCOME_USD).toBe(72);
+  it("calculates welcome rewards strictly above $20 based on Telegram account age", () => {
+    const newestYears = estimateTelegramAccountYears(8_200_000_000);
+    const oldestYears = estimateTelegramAccountYears(80_000_000);
+    expect(newestYears).toBe(1);
+    expect(oldestYears).toBe(12);
+    expect(accountAgeRewardUsd(newestYears)).toBeGreaterThan(MIN_WELCOME_USD);
+    expect(accountAgeRewardUsd(oldestYears)).toBeGreaterThan(accountAgeRewardUsd(newestYears));
   });
 
   it("pays $5 per task", () => expect(TASK_USD).toBe(5));
   it("pays $7 per qualified referral", () => expect(REFERRAL_USD).toBe(7));
-  it("automatically credits $72 once at the live price", () => {
+  it("automatically credits the age-based USD reward once at the live price", () => {
     const state = initialMiningState(0);
-    expect(creditWelcomeBalance(state, null)).toBe(state);
-    const credited = creditWelcomeBalance(state, 2);
-    expect(credited.coins).toBe(36);
+    const pending = creditWelcomeBalance(state, null, 1_500_000_000);
+    expect(pending.welcomeClaimed).toBe(false);
+    expect(pending.accountYears).toBe(6);
+    expect(pending.welcomeUsd).toBe(56);
+    const credited = creditWelcomeBalance(pending, 2, 1_500_000_000);
+    expect(credited.coins).toBe(28);
     expect(credited.welcomeClaimed).toBe(true);
-    expect(creditWelcomeBalance(credited, 1).coins).toBe(36);
+    expect(creditWelcomeBalance(credited, 1, 1_500_000_000).coins).toBe(28);
   });
 
   it("pays USD rewards in coins at the live price", () => {

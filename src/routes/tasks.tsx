@@ -1,4 +1,3 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Check, CheckCircle2, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -7,7 +6,7 @@ import { AppScreen } from "@/components/gram/AppScreen";
 import { GramMark } from "@/components/gram/GramMark";
 import { UserHeader } from "@/components/gram/UserHeader";
 import { useMining } from "@/hooks/use-mining";
-import { pricesQuery } from "@/lib/gram-price";
+import { pricesQuery, usePrices } from "@/lib/gram-price";
 import { COIN_SYMBOL, TASK_USD, usdToCoins } from "@/lib/mining";
 import { TASKS, type GramTask } from "@/lib/tasks";
 import { rewardImages } from "@/lib/reward-images";
@@ -29,7 +28,7 @@ export const Route = createFileRoute("/tasks")({
 });
 
 function TasksPage() {
-  const { data: prices } = useSuspenseQuery(pricesQuery);
+  const prices = usePrices(Route.useLoaderData());
   const reward = usdToCoins(TASK_USD, prices.coin);
   const { state, completeTaskReward } = useMining();
   const completedCount = TASKS.filter((t) => state.completedTasks.includes(t.id)).length;

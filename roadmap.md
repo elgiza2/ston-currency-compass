@@ -29,3 +29,6 @@
 - [x] Generate a clean landscape iOS 27.5 style image for the /start bot message and update bot-messages.ts
 - [x] Hide the Step 1 / Step 2 / Step 3 progress bar from the withdrawal box
 - [x] Add smooth page transition animation and sliding bottom-nav indicator animation
+- [x] Fix page hydration mismatch / reload flicker on entry
+- [x] Calculate welcome reward in USD (> $20) from Telegram account age and show first-entry welcome screen
+- [x] Move the invite/share withdrawal step before the ads step

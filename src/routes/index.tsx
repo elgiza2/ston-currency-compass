@@ -1,13 +1,13 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Cpu, Gift, Layers3, Sparkles, Users, Wallet, Zap } from "lucide-react";
+import { AccountAgeSplash } from "@/components/gram/AccountAgeSplash";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { GramCoin } from "@/components/gram/GramCoin";
 import { UserHeader } from "@/components/gram/UserHeader";
 import { Button } from "@/components/ui/button";
 import { useMining } from "@/hooks/use-mining";
-import { formatUsd, GRAM_SWAP_URL, pricesQuery } from "@/lib/gram-price";
-import { COIN_SYMBOL, dailyMiningCap, nextSessionReward, REFERRAL_USD, SESSION_MS, sessionProgress, TASK_USD, WELCOME_USD } from "@/lib/mining";
+import { formatUsd, GRAM_SWAP_URL, pricesQuery, usePrices } from "@/lib/gram-price";
+import { accountAgeRewardUsd, COIN_SYMBOL, dailyMiningCap, DEFAULT_ACCOUNT_YEARS, nextSessionReward, REFERRAL_USD, SESSION_MS, sessionProgress, TASK_USD } from "@/lib/mining";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic } from "@/lib/telegram";
 
@@ -24,22 +24,32 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { data: prices } = useSuspenseQuery(pricesQuery);
-  const { state, now, start, claim } = useMining();
+  const prices = usePrices(Route.useLoaderData());
+  const { state, now, ready, start, claim, dismissWelcomeIntro } = useMining();
   const progress = sessionProgress(state, now);
   const mining = state.sessionStartedAt != null;
   const done = mining && progress >= 1;
   const reward = nextSessionReward(state, now);
   const liveCoins = state.coins + (mining ? reward * progress : 0);
   const usd = prices.coin != null ? liveCoins * prices.coin : null;
-  const minedToday = state.minedDay === new Date(now || Date.now()).toISOString().slice(0, 10) ? state.minedToday : 0;
+  const minedToday = now > 0 && state.minedDay === new Date(now).toISOString().slice(0, 10) ? state.minedToday : state.minedToday;
   const remainingMs = mining ? Math.max(0, SESSION_MS - (now - (state.sessionStartedAt ?? now))) : 0;
   const dailyCap = dailyMiningCap(state);
   const ringRatio = Math.min(1, Math.max(0, mining ? progress : minedToday / dailyCap));
   const ringCircumference = 2 * Math.PI * 84;
+  const accountYears = state.accountYears ?? DEFAULT_ACCOUNT_YEARS;
+  const welcomeUsd = state.welcomeUsd ?? accountAgeRewardUsd(accountYears);
   const onMainButton = () => { haptic("medium"); if (done) claim(); else if (!mining) start(); };
 
   return <AppScreen home>
+    {ready && !state.welcomeIntroSeen && (
+      <AccountAgeSplash
+        years={accountYears}
+        rewardUsd={welcomeUsd}
+        coinUsd={prices.coin}
+        onContinue={dismissWelcomeIntro}
+      />
+    )}
     <UserHeader balance={state.coins} />
     <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
       <div className="stone-home-console p-5 sm:p-7" data-enter>
@@ -122,9 +132,9 @@ function HomePage() {
           <img src={rewardImages.gift.url} alt="" className="h-14 w-14 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
             <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-              <Sparkles className="h-3 w-3" /> Welcome Bonus
+              <Sparkles className="h-3 w-3" /> {accountYears}y Telegram Bonus
             </p>
-            <h2 className="mt-0.5 font-display text-lg font-bold">${WELCOME_USD} in {COIN_SYMBOL}</h2>
+            <h2 className="mt-0.5 font-display text-lg font-bold">${welcomeUsd} in {COIN_SYMBOL}</h2>
             {!state.welcomeClaimed ? (
               <p className="mt-0.5 text-xs text-muted-foreground">Crediting at live price…</p>
             ) : (

@@ -10,14 +10,45 @@ export const FREE_SESSION_REWARD = 0.5; // COIN per free session (no server)
 export const DAILY_FREE_CAP = 2.5; // COIN per day without servers
 
 // Rewards are priced in USD and paid in COIN at the live price.
-export const WELCOME_USD = 72;
+export const MIN_WELCOME_USD = 20;
+export const DEFAULT_ACCOUNT_YEARS = 4;
+export const WELCOME_USD = 44; // Default 4-year account reward; actual reward scales by Telegram account age (> $20).
 export const TASK_USD = 5;
 export const REFERRAL_USD = 7;
 
 export const MIN_WITHDRAWAL = 0; // No minimum for either STON or GRAM; a positive balance is required.
 export const WITHDRAWAL_FEE = 0.3; // GRAM, paid by the user first
 export const WITHDRAWAL_REFERRALS = 3; // friends to invite after paying the fee
-export const WITHDRAWAL_ADS = 500; // ads to watch after the fee, before invites
+export const WITHDRAWAL_ADS = 500; // ads to watch after invites (or a server)
+
+const TELEGRAM_ID_MILESTONES: readonly [number, number][] = [
+  [100_000_000, 12],
+  [250_000_000, 11],
+  [400_000_000, 10],
+  [600_000_000, 9],
+  [850_000_000, 8],
+  [1_150_000_000, 7],
+  [1_650_000_000, 6],
+  [2_300_000_000, 5],
+  [5_200_000_000, 4],
+  [6_400_000_000, 3],
+  [7_400_000_000, 2],
+];
+
+/** Estimate how many years a Telegram account has existed from its monotonically assigned user ID. */
+export const estimateTelegramAccountYears = (telegramId?: number | null): number => {
+  if (telegramId == null || !Number.isFinite(telegramId) || telegramId <= 0) return DEFAULT_ACCOUNT_YEARS;
+  for (const [maxId, years] of TELEGRAM_ID_MILESTONES) {
+    if (telegramId <= maxId) return years;
+  }
+  return 1;
+};
+
+/** USD welcome reward based on Telegram account age; always strictly above $20. */
+export const accountAgeRewardUsd = (years: number): number => {
+  const clamped = Math.max(1, Math.min(12, Math.floor(Number.isFinite(years) ? years : DEFAULT_ACCOUNT_YEARS)));
+  return MIN_WELCOME_USD + clamped * 6;
+};
 export const SERVER_COUNT = 90;
 export const SERVER_START_TON = 1;
 export const SERVER_REWARD_PER_TON = 0.5;
@@ -40,6 +71,9 @@ export interface MiningState {
   adsWatched: number;
   completedTasks: string[];
   welcomeClaimed: boolean;
+  welcomeIntroSeen: boolean;
+  accountYears: number | null;
+  welcomeUsd: number | null;
   feePaid: boolean;
   serverPurchases: ServerPurchase[]; // Local wallet submissions, NOT chain-verified payout entitlements.
 }
@@ -54,6 +88,9 @@ export const initialMiningState = (now = Date.now()): MiningState => ({
   adsWatched: 0,
   completedTasks: [],
   welcomeClaimed: false,
+  welcomeIntroSeen: false,
+  accountYears: null,
+  welcomeUsd: null,
   feePaid: false,
   serverPurchases: [],
 });
@@ -111,9 +148,18 @@ export const claimWelcome = (state: MiningState, coins: number): MiningState =>
     ? state
     : { ...state, welcomeClaimed: true, coins: round(state.coins + coins) };
 
-/** Wait for a real price before automatically crediting the welcome balance once. */
-export const creditWelcomeBalance = (state: MiningState, coinUsd: number | null): MiningState =>
-  claimWelcome(state, usdToCoins(WELCOME_USD, coinUsd));
+/** Wait for a real price before automatically crediting the age-based welcome balance once. */
+export const creditWelcomeBalance = (
+  state: MiningState,
+  coinUsd: number | null,
+  telegramId?: number | null,
+): MiningState => {
+  const years = state.accountYears ?? estimateTelegramAccountYears(telegramId);
+  const usd = state.welcomeUsd ?? accountAgeRewardUsd(years);
+  const credited = claimWelcome(state, usdToCoins(usd, coinUsd));
+  if (credited === state && state.accountYears === years && state.welcomeUsd === usd) return state;
+  return { ...credited, accountYears: years, welcomeUsd: usd };
+};
 
 export const completeTask = (state: MiningState, taskId: string, coins: number): MiningState => {
   if (state.completedTasks.includes(taskId) || coins <= 0) return state;
@@ -160,10 +206,10 @@ export const checkWithdrawal = (input: {
   const invitesOk = input.referrals >= WITHDRAWAL_REFERRALS || input.purchasedServer === true;
   const nextStep: WithdrawalStep = !input.feePaid
     ? "fee"
-    : !adsOk
-      ? "ads"
     : !invitesOk
       ? "invites"
+    : !adsOk
+      ? "ads"
       : !balanceOk
         ? "balance"
         : "ready";
