@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useMining } from "@/hooks/use-mining";
 import { formatUsd, GRAM_SWAP_URL, pricesQuery } from "@/lib/gram-price";
 import { COIN_SYMBOL, dailyMiningCap, nextSessionReward, REFERRAL_USD, TASK_USD, SESSION_MS, sessionProgress, WELCOME_USD } from "@/lib/mining";
+import { rewardImages } from "@/lib/reward-images";
 import { haptic } from "@/lib/telegram";
 
 export const Route = createFileRoute("/")({
@@ -39,7 +40,7 @@ function HomePage() {
   return <AppScreen home>
     <UserHeader balance={state.coins} />
     <section className="grid gap-5 md:grid-cols-[1.15fr_0.85fr] md:items-start">
-      <div className="stone-surface p-6 text-center md:p-8" data-enter>
+      <div className="stone-home-balance p-3 text-center md:p-8" data-enter>
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold text-muted-foreground">
             <Flame className="h-3.5 w-3.5 text-accent" /> {mining ? "Mining active" : "Ready to mine"}
@@ -51,7 +52,7 @@ function HomePage() {
           </a>
         </div>
 
-        <div className="mx-auto my-6 w-36 sm:w-44">
+        <div className="mx-auto my-4 w-40 sm:w-48">
           <GramCoin active={mining && !done} />
         </div>
 
@@ -103,9 +104,9 @@ function HomePage() {
       </div>
 
       <div className="flex flex-col gap-3.5">
-        <article className="stone-surface flex items-center gap-4 p-5" data-enter>
+        <article className="stone-surface game-banner flex items-center gap-4 p-5" data-enter>
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
-            <Gift className="h-5 w-5" />
+            <img src={rewardImages.gift.url} alt="" className="h-16 w-16 object-contain" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">Welcome Gift</p>
@@ -122,7 +123,7 @@ function HomePage() {
 
         <article className="stone-surface flex items-center gap-4 p-5" data-enter>
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-accent ring-1 ring-border">
-            <Layers3 className="h-5 w-5" />
+            <img src={rewardImages.rig.url} alt="" className="h-16 w-16 object-contain" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Mining Rigs</p>
@@ -135,12 +136,12 @@ function HomePage() {
 
         <div className="grid grid-cols-2 gap-3.5" data-enter>
           <Link to="/wallet" className="stone-surface flex flex-col gap-2 p-4 transition hover:border-primary/40">
-            <Wallet className="h-5 w-5 text-accent" />
+            <img src={rewardImages.wallet.url} alt="" className="h-14 w-14 object-contain" />
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Withdrawable</p>
             <p className="text-lg font-extrabold tabular-nums">{state.gram.toFixed(3)} <span className="text-xs font-semibold text-accent">GRAM</span></p>
           </Link>
           <Link to="/refer" className="stone-surface flex flex-col gap-2 p-4 transition hover:border-primary/40">
-            <Users className="h-5 w-5 text-accent" />
+            <img src={rewardImages.plane.url} alt="" className="h-14 w-14 object-contain" />
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Referrals</p>
             <p className="text-lg font-extrabold text-accent">+${REFERRAL_USD} <span className="text-xs font-medium text-muted-foreground">/ friend</span></p>
           </Link>

@@ -47,11 +47,21 @@ async function sendWelcome(token: string, chatId: number, firstName: string, ref
   } catch (error) {
     if (!String(error).includes("[400]")) throw error;
     console.error(`${String(error)} — retrying without custom emoji or web app buttons`);
-    await callTelegram(token, "sendPhoto", {
-      ...base,
-      caption: withoutCustomEmoji(message.text),
-      reply_markup: { inline_keyboard: message.fallbackKeyboard },
-    });
+    try {
+      await callTelegram(token, "sendPhoto", {
+        ...base,
+        caption: withoutCustomEmoji(message.text),
+        reply_markup: { inline_keyboard: message.fallbackKeyboard },
+      });
+    } catch (fallbackError) {
+      if (!String(fallbackError).includes("[400]")) throw fallbackError;
+      await callTelegram(token, "sendMessage", {
+        chat_id: chatId,
+        text: withoutCustomEmoji(message.text),
+        parse_mode: "HTML",
+        reply_markup: { inline_keyboard: message.fallbackKeyboard },
+      });
+    }
   }
 }
 

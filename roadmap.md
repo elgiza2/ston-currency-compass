@@ -17,3 +17,5 @@
 - [ ] Run tests and verify the updated app
 - [ ] Set each task reward to $5 and each qualified referral reward to $7
 - [ ] Update /start message with new image and automatic welcome credit
+- [ ] Redesign every app page to match the uploaded reference
+- [ ] Update /start app link and publish the completed changes

@@ -4,8 +4,8 @@
 
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: 'Space Grotesk', system-ui, sans-serif;
-  --font-display: 'Syne', 'Space Grotesk', sans-serif;
+  --font-sans: 'Nunito Sans', system-ui, sans-serif;
+  --font-display: 'Nunito Sans', system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -29,30 +29,30 @@
   --shadow-peach: var(--shadow-primary); --shadow-coin: var(--shadow-primary);
 }
 :root {
-  --radius: 1rem;
-  --background: oklch(0.13 0.008 68);
-  --foreground: oklch(0.97 0.008 85);
-  --card: oklch(0.18 0.01 68);
-  --popover: oklch(0.17 0.01 68);
-  --primary: oklch(0.78 0.155 76);
-  --primary-end: oklch(0.69 0.17 55);
-  --primary-foreground: oklch(0.14 0.012 65);
-  --secondary: oklch(0.22 0.012 68);
-  --muted: oklch(0.21 0.01 68);
-  --muted-foreground: oklch(0.68 0.014 78);
-  --accent: oklch(0.82 0.145 78);
-  --success: oklch(0.79 0.145 162);
-  --destructive: oklch(0.68 0.19 24);
-  --border: oklch(0.84 0.05 78 / 0.14);
-  --stone-sheen: oklch(0.88 0.07 78 / 0.07);
-  --stone-glow: oklch(0.78 0.155 76 / 0.16);
-  --shadow-primary: 0 14px 36px -10px color-mix(in oklab, var(--primary) 50%, transparent);
-  --stone-shadow: inset 0 1px 0 oklch(0.95 0.04 82 / 0.1), 0 16px 40px -16px oklch(0 0 0 / 0.65);
-  --gradient-peach: linear-gradient(135deg, var(--primary), var(--primary-end));
+  --radius: 1.25rem;
+  --background: oklch(0.105 0.012 300);
+  --foreground: oklch(0.98 0.004 300);
+  --card: oklch(0.17 0.025 300);
+  --popover: oklch(0.14 0.025 300);
+  --primary: oklch(0.65 0.26 330);
+  --primary-end: oklch(0.57 0.27 318);
+  --primary-foreground: oklch(0.99 0.003 300);
+  --secondary: oklch(0.23 0.055 300);
+  --muted: oklch(0.21 0.03 300);
+  --muted-foreground: oklch(0.72 0.025 300);
+  --accent: oklch(0.79 0.16 320);
+  --success: oklch(0.82 0.13 195);
+  --destructive: oklch(0.7 0.2 25);
+  --border: oklch(0.66 0.07 300 / 0.24);
+  --stone-sheen: oklch(0.64 0.13 310 / 0.07);
+  --stone-glow: oklch(0.57 0.27 318 / 0.14);
+  --shadow-primary: 0 8px 24px -10px color-mix(in oklab, var(--primary) 55%, transparent);
+  --stone-shadow: inset 0 1px 0 oklch(0.96 0.02 310 / 0.07);
+  --gradient-peach: linear-gradient(180deg, var(--primary), var(--primary-end));
   --gradient-symbol: linear-gradient(110deg, var(--foreground) 25%, var(--accent));
-  --gradient-glow: radial-gradient(65% 45% at 50% 0%, var(--stone-glow), transparent 72%);
-  --gradient-ring: conic-gradient(from 40deg, var(--accent), oklch(0.32 0.03 70), var(--primary-end), oklch(0.24 0.015 68), var(--accent));
-  --gradient-core: radial-gradient(circle at 32% 28%, oklch(0.28 0.025 72), oklch(0.14 0.008 68) 76%);
+  --gradient-glow: linear-gradient(180deg, var(--stone-glow), transparent 380px);
+  --gradient-ring: linear-gradient(150deg, var(--accent), var(--secondary));
+  --gradient-core: var(--background);
   --coin-core-edge: var(--background); --peach: var(--accent); --peach-deep: var(--primary);
 }
 @layer base {
@@ -63,7 +63,7 @@
   button, a, input { -webkit-tap-highlight-color: transparent; }
   button, a { touch-action: manipulation; }
   button { cursor: pointer; }
-  h1, h2 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2 { font-family: var(--font-display); letter-spacing: 0; }
   a, button { outline-offset: 4px; }
 }
 @utility bg-peach-gradient { background-image: var(--gradient-peach); }
@@ -83,21 +83,19 @@
 .stone-app {
   min-height: 100dvh;
   background-color: var(--background);
-  background-image:
-    var(--gradient-glow),
-    repeating-linear-gradient(135deg, transparent 0 42px, oklch(0.95 0.03 80 / 0.018) 42px 43px);
+  background-image: var(--gradient-glow);
   overflow-x: clip;
 }
 .stone-main {
   position: relative;
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: calc(18px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) 20px 116px;
 }
 .stone-surface {
   background: linear-gradient(180deg, var(--stone-sheen), transparent 46%), var(--card);
   border: 1px solid var(--border);
-  border-radius: 1.25rem;
+  border-radius: 1.5rem;
   box-shadow: var(--stone-shadow);
 }
 .stone-dock-wrap {
@@ -114,7 +112,7 @@
   margin: 0 auto;
   border-radius: 1.5rem;
   border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--card) 86%, transparent);
+  background: var(--background);
   backdrop-filter: blur(20px);
   box-shadow: 0 18px 40px -12px oklch(0 0 0 / 0.75), inset 0 1px 0 oklch(0.95 0.04 82 / 0.12);
   padding: 6px;
@@ -132,3 +130,10 @@
   transition: width 0.8s linear;
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.stone-app .bg-peach-gradient { border: 1px solid var(--accent); box-shadow: inset 0 2px 0 color-mix(in oklab, var(--foreground) 25%, transparent), var(--shadow-primary); }
+.stone-app .stone-dock { box-shadow: var(--stone-shadow); }
+.stone-home-balance { border: 0; background: none; box-shadow: none; }
+.reward-art { object-fit: contain; }
+.game-banner { background: linear-gradient(150deg, var(--primary), var(--secondary)); border-color: var(--accent); }
+@media (max-width: 640px) { .stone-main { padding-inline: 16px; } }

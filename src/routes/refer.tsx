@@ -11,6 +11,7 @@ import { useReferrals } from "@/hooks/use-referrals";
 import { BOT_URL, inviteLink } from "@/lib/bot";
 import { pricesQuery } from "@/lib/gram-price";
 import { COIN_SYMBOL, REFERRAL_USD, usdToCoins, WELCOME_USD } from "@/lib/mining";
+import { rewardImages } from "@/lib/reward-images";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 
 export const Route = createFileRoute("/refer")({
@@ -68,10 +69,10 @@ function ReferPage() {
         <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Invite friends</h1>
       </section>
 
-      <section className="stone-surface flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6" data-enter>
+      <section className="stone-surface game-banner flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6" data-enter>
         <div className="flex items-center gap-4">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
-            <Gift className="h-6 w-6" />
+            <img src={rewardImages.gift.url} alt="" className="h-20 w-20 object-contain" />
           </span>
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">For every qualified friend</p>

@@ -83,7 +83,7 @@ export const buildStartMessage = (firstName: string, referrerId: number | null, 
       [{ text: "Invite friends", style: "primary", icon_custom_emoji_id: major.coin[0], url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
     ],
     fallbackKeyboard: [
-      [{ text: "🚀 Open the bot", style: "success", url: BOT_URL }],
+      [{ text: "🚀 Open the app", style: "success", url: MINI_APP_URL }],
       [{ text: "🤝 Join the community", style: "primary", url: COMMUNITY_URL }],
       [{ text: "🪙 Invite friends", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
     ],

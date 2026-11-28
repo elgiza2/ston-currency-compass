@@ -31,3 +31,4 @@ use the editor.
 
 - Credit the welcome reward through the shared mining hook after hydration and live-price availability; the pure idempotent economy function prevents duplicate credits across pages.
 - Keep generated STONE imagery in asset pointers and reuse the shared mint mark across navigation and balances so branding stays consistent.
+- Use shared reward-image pointers for game artwork across the five screens; global semantic tokens control the reference-inspired theme.

@@ -10,6 +10,7 @@ import { useMining } from "@/hooks/use-mining";
 import { pricesQuery } from "@/lib/gram-price";
 import { COIN_SYMBOL, TASK_USD, usdToCoins } from "@/lib/mining";
 import { TASKS, type GramTask } from "@/lib/tasks";
+import { rewardImages } from "@/lib/reward-images";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 
 export const Route = createFileRoute("/tasks")({
@@ -103,13 +104,7 @@ function TaskCard({
   return (
     <li className="stone-surface flex items-center gap-3.5 p-4">
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
-        {task.kind === "channel" ? (
-          <Send className="h-5 w-5 -translate-x-px" />
-        ) : task.kind === "group" ? (
-          <Users className="h-5 w-5" />
-        ) : (
-          <Rocket className="h-5 w-5" />
-        )}
+        <img src={(task.kind === "app" ? rewardImages.pass : rewardImages.plane).url} alt="" className="h-14 w-14 object-contain" />
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-bold">{task.title}</p>

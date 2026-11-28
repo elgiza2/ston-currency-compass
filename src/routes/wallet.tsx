@@ -20,6 +20,7 @@ import {
   WITHDRAWAL_REFERRALS,
 } from "@/lib/mining";
 import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
+import { rewardImages } from "@/lib/reward-images";
 import { haptic } from "@/lib/telegram";
 
 export const Route = createFileRoute("/wallet")({
@@ -79,6 +80,7 @@ function WalletPage() {
       </header>
 
       <section className="stone-surface p-6" data-enter>
+        <img src={rewardImages.wallet.url} alt="" className="mx-auto mb-4 h-28 w-28 object-contain" />
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Withdrawable</p>
         <p className="mt-2 text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">
           {state.gram.toFixed(3)} <span className="text-symbol-gradient">GRAM</span>
