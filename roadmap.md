@@ -19,3 +19,5 @@
 - [x] Update /start message with new image and automatic welcome credit
 - [x] Redesign every app page to match the uploaded reference
 - [x] Update /start app link and request publication of the completed changes
+- [x] Remove emoji from the /start message and its buttons
+- [ ] Update the /start message image to the new purple and pink artwork

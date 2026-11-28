@@ -5,8 +5,8 @@
 
 import { BOT_URL, COMMUNITY_URL, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
-import welcomeAsset from "@/assets/stone/welcome.png.asset.json";
-import rewardsAsset from "@/assets/stone/welcome.png.asset.json";
+import welcomeAsset from "@/assets/stone/start.png.asset.json";
+import rewardsAsset from "@/assets/stone/start.png.asset.json";
 import {
   COIN_SYMBOL,
   REFERRAL_USD,
