@@ -10,7 +10,7 @@ import {
 } from "./mining";
 
 describe("start message", () => {
-  it("names the $7 welcome gift, the $3 task and the $4 referral in STON", () => {
+  it("names the $72 welcome gift, the $3 task and the $4 referral in STON", () => {
     const { text } = buildStartMessage("Omar", null);
     expect(text).toContain("STONE Miner");
     expect(text).toContain(COIN_SYMBOL);

@@ -99,7 +99,7 @@ export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => (
 export const channelPosts = [
   {
     photo: new URL(welcomeAsset.url, MINI_APP_URL).href,
-    caption: `<b>💎 Welcome to STONE!\n\nClaim your $7 welcome gift in STON and start your first mining session.\n\nMining and rewards are credited in STON at live STON.fi prices.\n\nOpen the bot: ${BOT_URL}\nCommunity: ${COMMUNITY_URL}\n\nIn-app rewards only for now; on-chain withdrawals are not enabled yet.</b>`,
+    caption: `<b>💎 Welcome to STONE!\n\nClaim your $${WELCOME_USD} welcome gift in STON and start your first mining session.\n\nMining and rewards are credited in STON at live STON.fi prices.\n\nOpen the bot: ${BOT_URL}\nCommunity: ${COMMUNITY_URL}\n\nIn-app rewards only for now; on-chain withdrawals are not enabled yet.</b>`,
   },
   {
     photo: new URL(rewardsAsset.url, MINI_APP_URL).href,

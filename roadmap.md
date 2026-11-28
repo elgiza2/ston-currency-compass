@@ -6,5 +6,7 @@
 - [x] Run unit tests and verify build logs
 - [x] Register Telegram webhook on the new bot and verify live preview
 - [x] Commit all changes
-- [ ] Redesign all 5 pages with Obsidian Stone & Molten Gold aesthetic
-- [ ] Replace Play Talon with Mikasa & Nors tasks in English and keep all app UI in English
+- [x] Redesign all 5 pages with Obsidian Stone & Molten Gold aesthetic
+- [x] Replace Play Talon with Mikasa & Nors tasks in English and keep all app UI in English
+- [x] Update welcome gift to $72 and verification/withdrawal fee to 0.3 GRAM
+- [x] Run unit tests, check build, verify all 5 screens visually, and commit

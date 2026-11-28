@@ -26,7 +26,7 @@ describe("withdrawal rules", () => {
   it("uses STON as the coin symbol and retains withdrawal rules", () => {
     expect(COIN_SYMBOL).toBe("STON");
     expect(MIN_WITHDRAWAL).toBe(0);
-    expect(WITHDRAWAL_FEE).toBe(0.15);
+    expect(WITHDRAWAL_FEE).toBe(0.3);
     expect(WITHDRAWAL_REFERRALS).toBe(3);
   });
 
@@ -44,7 +44,7 @@ describe("withdrawal rules", () => {
     expect(checkWithdrawal({ balance: 0.01, feePaid: true, referrals: 0, adsWatched: 500, purchasedServer: false }).nextStep).toBe("invites");
   });
 
-  it("a purchased server does not replace the 0.15 fee", () => {
+  it("a purchased server does not replace the 0.3 GRAM fee", () => {
     expect(checkWithdrawal({ balance: 1, feePaid: false, referrals: 0, purchasedServer: true }).nextStep).toBe("fee");
   });
 
@@ -93,8 +93,8 @@ describe("purchased servers", () => {
 });
 
 describe("rewards", () => {
-  it("prices the welcome gift at $7, tasks at $3 and referrals at $4", () => {
-    expect(WELCOME_USD).toBe(7);
+  it("prices the welcome gift at $72, tasks at $3 and referrals at $4", () => {
+    expect(WELCOME_USD).toBe(72);
     expect(TASK_USD).toBe(3);
     expect(REFERRAL_USD).toBe(4);
   });

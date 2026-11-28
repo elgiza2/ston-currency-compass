@@ -10,12 +10,12 @@ export const FREE_SESSION_REWARD = 0.5; // COIN per free session (no server)
 export const DAILY_FREE_CAP = 2.5; // COIN per day without servers
 
 // Rewards are priced in USD and paid in COIN at the live price.
-export const WELCOME_USD = 7;
+export const WELCOME_USD = 72;
 export const TASK_USD = 3;
 export const REFERRAL_USD = 4;
 
 export const MIN_WITHDRAWAL = 0; // No minimum for either STON or GRAM; a positive balance is required.
-export const WITHDRAWAL_FEE = 0.15; // GRAM, paid by the user first
+export const WITHDRAWAL_FEE = 0.3; // GRAM, paid by the user first
 export const WITHDRAWAL_REFERRALS = 3; // friends to invite after paying the fee
 export const WITHDRAWAL_ADS = 500; // ads to watch after the fee, before invites
 export const SERVER_COUNT = 90;
