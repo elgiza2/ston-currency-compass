@@ -63,25 +63,37 @@ function ReferPage() {
     <AppScreen>
       <UserHeader balance={state.coins} />
 
-      <section className="page-heading" data-enter>
-        <h1 className="text-4xl font-extrabold tracking-normal">Invite friends</h1>
+      <section className="mb-6" data-enter>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Referral Program</p>
+        <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Invite friends</h1>
       </section>
 
-      <section className="referral-reward" data-enter>
-        <span className="flex h-14 w-14 items-center justify-center rounded-lg bg-accent/10 text-accent"><Gift className="h-6 w-6" /></span>
-        <div><p className="mb-2 text-xs text-muted-foreground">FOR EVERY FRIEND</p><p className="reward-number">+{perFriend.toFixed(1)} <span className="text-accent text-xl">{COIN_SYMBOL}</span></p></div>
-        <p className="font-medium text-success">≈ ${REFERRAL_USD} per referral</p>
+      <section className="stone-surface flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6" data-enter>
+        <div className="flex items-center gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
+            <Gift className="h-6 w-6" />
+          </span>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">For every qualified friend</p>
+            <p className="mt-1 text-3xl font-extrabold tabular-nums sm:text-4xl">
+              +{perFriend.toFixed(1)} <span className="text-symbol-gradient text-xl">{COIN_SYMBOL}</span>
+            </p>
+          </div>
+        </div>
+        <span className="rounded-full bg-success/15 px-3.5 py-1.5 text-xs font-bold text-success">
+          ≈ ${REFERRAL_USD} per referral
+        </span>
       </section>
 
-      <section className="referral-stats grid grid-cols-3 gap-3" data-enter>
+      <section className="mt-4 grid grid-cols-3 gap-3" data-enter>
         <Stat icon={<Users className="h-5 w-5" />} value={referrals.data?.qualified ?? 0} label="QUALIFIED" highlight />
         <Stat icon={<Clock className="h-5 w-5" />} value={referrals.data?.pending ?? 0} label="PENDING" />
         <Stat icon={<GramMark className="h-5 w-5" />} value={Number(earned.toFixed(1))} label="EARNED" />
       </section>
 
-      <section className="invite-panel" data-enter>
-        <p className="text-sm font-semibold tracking-wide text-muted-foreground">YOUR INVITE LINK</p>
-        <div className="mt-3 truncate rounded-xl border border-border bg-background px-4 py-3.5 font-mono text-sm">
+      <section className="stone-surface mt-4 p-5" data-enter>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your invite link</p>
+        <div className="mt-3 truncate rounded-xl border border-border bg-background/70 px-4 py-3.5 font-mono text-xs sm:text-sm">
           {link ?? (referrals.inTelegram ? "Loading your invite link…" : "Open in Telegram")}
         </div>
         <div className="mt-3 grid grid-cols-[2fr_3fr] gap-3">
@@ -90,46 +102,46 @@ function ReferPage() {
             variant="outline"
             onClick={copy}
             disabled={!link}
-            className="flex h-14 items-center justify-center gap-2 rounded-xl border border-border bg-background font-bold transition active:scale-95"
+            className="flex h-12 items-center justify-center gap-2 rounded-xl border-border bg-background/70 font-bold transition active:scale-95"
           >
-            {copied ? <Check className="h-5 w-5 text-success" /> : <Copy className="h-5 w-5" />}
+            {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
             {copied ? "Copied" : "Copy"}
           </Button>
           <Button
             type="button"
             onClick={share}
             disabled={!link}
-            className="flex h-14 items-center justify-center gap-2 rounded-xl bg-peach-gradient font-bold text-primary-foreground shadow-peach transition active:scale-95"
+            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-peach-gradient font-bold text-primary-foreground shadow-peach transition active:scale-95"
           >
-            <Share className="h-5 w-5" /> Share invite
+            <Share className="h-4 w-4" /> Share invite
           </Button>
         </div>
       </section>
 
-      {!referrals.inTelegram && <Button variant="outline" className="mt-4 w-full" onClick={() => openTelegramLink(BOT_URL)}>Open Telegram bot <ChevronRightIcon /></Button>}
+      {!referrals.inTelegram && <Button variant="outline" className="mt-4 h-12 w-full rounded-xl" onClick={() => openTelegramLink(BOT_URL)}>Open Telegram bot <ChevronRightIcon /></Button>}
       {referrals.error && <div role="alert" className="mt-4 text-sm text-destructive">{referrals.error.message}<Button variant="ghost" onClick={() => void referrals.refetch()}>Retry</Button></div>}
       {(referrals.data?.awaitingPriceUsd ?? 0) > 0 && <p className="mt-4 text-sm text-muted-foreground">${referrals.data?.awaitingPriceUsd} awaiting {COIN_SYMBOL} market price.</p>}
-      {referrals.data && referrals.data.friends.length > 0 && <section className="mt-6 border-t border-border pt-4">
-        <h2 className="font-semibold">Recent friends · {referrals.data.total}</h2>
+      {referrals.data && referrals.data.friends.length > 0 && <section className="stone-surface mt-4 p-5">
+        <h2 className="text-base font-bold">Recent friends · {referrals.data.total}</h2>
         <ul className="mt-3 divide-y divide-border">{referrals.data.friends.map((friend, index) => <li key={`${friend.joinedAt}-${index}`} className="flex items-center justify-between gap-3 py-3 text-sm">
           <span className="min-w-0 break-words">{friend.name || "Telegram friend"}</span>
           <span className={`flex shrink-0 items-center gap-1 ${friend.qualified ? "text-success" : "text-muted-foreground"}`}>{friend.qualified ? <Check className="h-4 w-4" /> : <Clock className="h-4 w-4" />}{friend.qualified ? "Qualified" : "Pending withdrawal"}</span>
         </li>)}</ul>
       </section>}
 
-      <section className="steps-panel" data-enter>
-        <p className="text-sm font-semibold tracking-wide text-muted-foreground">HOW IT WORKS</p>
-        <ol className="mt-4 space-y-4">
+      <section className="stone-surface mt-4 p-5" data-enter>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">How it works</p>
+        <ol className="mt-4 grid gap-4 sm:grid-cols-3">
           {[
             "Share your link.",
             "Your friend joins and withdraws.",
             `Earn $${REFERRAL_USD} in ${COIN_SYMBOL}.`,
           ].map((step, i) => (
             <li key={step} className="flex items-start gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-bold">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-accent">
                 {i + 1}
               </span>
-              <span className="pt-0.5">{step}</span>
+              <span className="pt-0.5 text-muted-foreground">{step}</span>
             </li>
           ))}
         </ol>
@@ -152,7 +164,7 @@ function Stat({
   highlight?: boolean;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-lg border border-border bg-card px-2 py-4">
+    <div className="stone-surface flex flex-col items-center px-2 py-4 text-center">
       <span
         className={
           highlight
@@ -162,8 +174,8 @@ function Stat({
       >
         {icon}
       </span>
-      <span className="mt-3 text-2xl font-extrabold tabular-nums">{value}</span>
-      <span className="mt-1 text-xs font-semibold tracking-wider text-muted-foreground">{label}</span>
+      <span className="mt-2.5 text-2xl font-extrabold tabular-nums">{value}</span>
+      <span className="mt-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground">{label}</span>
     </div>
   );
 }

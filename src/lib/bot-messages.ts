@@ -103,6 +103,6 @@ export const channelPosts = [
   },
   {
     photo: new URL(rewardsAsset.url, MINI_APP_URL).href,
-    caption: `<b>🚀 Grow your STON balance\n\n✔️ Complete a task: $3 in STON\n🤝 Invite a friend: $4 in STON\n\nCommunity task: ${COMMUNITY_URL}\nTalon task: https://t.me/Talonminibot?startapp=r6657246146\n\nOpen the bot to get your personal invite link.\n${BOT_URL}\n\nRewards use live prices. Task/referral verification and on-chain payouts are not enabled yet.</b>`,
+    caption: `<b>🚀 Grow your STON balance\n\n✔️ Complete a task: $3 in STON\n🤝 Invite a friend: $4 in STON\n\nCommunity task: ${COMMUNITY_URL}\n\nOpen the bot to get your personal invite link.\n${BOT_URL}\n\nRewards use live prices. Task/referral verification and on-chain payouts are not enabled yet.</b>`,
   },
 ];

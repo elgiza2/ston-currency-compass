@@ -73,14 +73,17 @@ function WalletPage() {
     <AppScreen>
       <UserHeader balance={state.coins} />
 
-      <header className="page-heading" data-enter><h1>Wallet</h1></header>
+      <header className="mb-5" data-enter>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Vault</p>
+        <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Wallet</h1>
+      </header>
 
-      <section className="wallet-balance" data-enter>
-        <p className="text-sm font-semibold tracking-[0.2em] text-muted-foreground">WITHDRAWABLE</p>
-        <p className="mt-2 text-5xl font-extrabold tracking-normal tabular-nums">
+      <section className="stone-surface p-6" data-enter>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Withdrawable</p>
+        <p className="mt-2 text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">
           {state.gram.toFixed(3)} <span className="text-symbol-gradient">GRAM</span>
         </p>
-        <p className="mt-2 text-lg font-semibold text-success">≈ {formatUsd(gramUsd)} USD</p>
+        <p className="mt-1.5 text-base font-semibold text-success">≈ {formatUsd(gramUsd)} USD</p>
 
         <Button
           type="button"
@@ -88,23 +91,23 @@ function WalletPage() {
             haptic("medium");
             setSheet("withdraw");
           }}
-          className="mt-6 flex h-16 w-full items-center justify-center gap-2 rounded-full bg-peach-gradient text-lg font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
+          className="mt-6 flex h-13 w-full max-w-sm items-center justify-center gap-2 rounded-2xl bg-peach-gradient text-base font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
         >
           <ArrowUp className="h-5 w-5" /> Withdraw GRAM
         </Button>
-        <p className="mt-3 text-sm text-muted-foreground">{COIN_SYMBOL} or GRAM · no minimum · anytime</p>
+        <p className="mt-3 text-xs text-muted-foreground">{COIN_SYMBOL} or GRAM · no minimum · anytime</p>
       </section>
 
-      <section className="wallet-token flex items-center gap-4" data-enter>
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-background ring-1 ring-border">
-          <GramMark className="h-6 w-6 text-peach" />
+      <section className="stone-surface mt-4 flex items-center gap-4 p-5" data-enter>
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
+          <GramMark className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground">{COIN_SYMBOL}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{COIN_SYMBOL}</p>
           <p className="text-xl font-extrabold tabular-nums">
             {state.coins.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
           </p>
-          <p className="text-sm text-success">≈ {formatUsd(coinsUsd)}</p>
+          <p className="text-xs font-semibold text-success">≈ {formatUsd(coinsUsd)}</p>
         </div>
         <Button
           type="button"
@@ -112,16 +115,16 @@ function WalletPage() {
             haptic("light");
             setSheet("convert");
           }}
-          variant="outline" className="flex h-11 shrink-0 items-center gap-2 rounded-full px-5 font-medium"
+          variant="outline" className="flex h-11 shrink-0 items-center gap-2 rounded-xl border-border bg-background/70 px-4 text-xs font-bold"
         >
           <ArrowDownUp className="h-4 w-4" /> Convert
         </Button>
       </section>
 
-      <section className="wallet-market" data-enter>
+      <section className="stone-surface mt-4 p-5" data-enter>
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-background ring-1 ring-border">
-            <GramMark className="h-4 w-4 text-foreground" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-secondary text-accent">
+            <GramMark className="h-4 w-4" />
           </span>
           <p className="font-bold">Live market</p>
           <span className="ml-auto h-2 w-2 rounded-full bg-success animate-live" />
@@ -144,20 +147,20 @@ function WalletPage() {
         </p>
       </section>
 
-      <section className="wallet-connection flex items-center gap-4" data-enter>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+      <section className="stone-surface mt-4 flex items-center gap-4 p-5" data-enter>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
           <Wallet className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-bold">{address ? "TON wallet connected" : "TON wallet"}</p>
-          <p className="truncate font-mono text-sm text-muted-foreground">
+          <p className="truncate font-mono text-xs text-muted-foreground">
             {address ? shortAddress(address) : "Not connected"}
           </p>
         </div>
         <Button
           type="button"
           onClick={() => (address ? tonConnectUI.disconnect() : tonConnectUI.openModal())}
-          variant="ghost" className="flex shrink-0 items-center gap-1 font-medium text-accent"
+          variant="ghost" className="flex shrink-0 items-center gap-1 text-xs font-bold text-accent"
         >
           {address ? "Disconnect" : "Connect"} <ChevronRight className="h-4 w-4" />
         </Button>

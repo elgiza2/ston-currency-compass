@@ -34,8 +34,8 @@ export const initTelegramFullscreen = () => {
     app.expand?.();
     if (app.isVersionAtLeast?.("8.0")) app.requestFullscreen?.();
     app.disableVerticalSwipes?.();
-    app.setHeaderColor?.("#0b0a09");
-    app.setBackgroundColor?.("#0b0a09");
+    app.setHeaderColor?.("#12110f");
+    app.setBackgroundColor?.("#12110f");
   } catch {
     /* older clients */
   }

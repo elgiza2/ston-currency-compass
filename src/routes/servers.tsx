@@ -58,31 +58,52 @@ function ServersPage() {
 
   return <AppScreen>
     <UserHeader balance={state.coins} />
-    <header className="page-heading" data-enter>
-      <div className="flex items-center justify-between gap-3"><h1 className="text-4xl font-extrabold">Servers</h1><Cpu className="h-7 w-7 text-peach" /></div>
-      <p className="mt-2 text-sm text-muted-foreground">90 rigs · from 1 TON</p>
+    <header className="mb-5 flex items-end justify-between gap-3" data-enter>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Mining Rigs</p>
+        <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">Servers</h1>
+        <p className="mt-1 text-sm text-muted-foreground">90 rigs · from 1 TON</p>
+      </div>
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-accent ring-1 ring-primary/25">
+        <Cpu className="h-6 w-6" />
+      </span>
     </header>
-    <div className="mt-5 flex items-center justify-between border-y border-border py-4">
-      <div><p className="text-xs text-muted-foreground">MY SERVERS</p><p className="text-2xl font-extrabold">{state.serverPurchases.length}</p></div>
-      <div className="text-right"><p className="text-xs text-muted-foreground">EXTRA / 2H SESSION</p><p className="font-bold text-peach">+{serverSessionReward(state)} {COIN_SYMBOL}</p></div>
+    <div className="stone-surface mb-5 flex items-center justify-between px-5 py-4" data-enter>
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">My Servers</p>
+        <p className="mt-0.5 text-2xl font-extrabold tabular-nums">{state.serverPurchases.length}</p>
+      </div>
+      <div className="text-right">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Extra / 2h Session</p>
+        <p className="mt-0.5 text-lg font-extrabold text-accent tabular-nums">+{serverSessionReward(state)} {COIN_SYMBOL}</p>
+      </div>
     </div>
-    <div className="server-grid mt-5 grid" data-enter>
-      {SERVERS.slice(page * 9, page * 9 + 9).map((server) => <article key={server.id} className="server-card overflow-hidden rounded-lg border border-border bg-card">
-        <img src={serverImages[server.imageIndex]?.url} alt={server.name} className="aspect-square w-full object-cover" loading="lazy" />
-        <div className="p-3">
-          <h2 className="font-bold">{server.name}</h2>
-          <p className="mt-1 text-xs text-success">+{server.sessionReward} {COIN_SYMBOL} / 2h</p>
-          <p className="server-price mt-3">{server.priceTon} TON</p>
-          <Button className="mt-3 w-full" variant={owned(server.id) ? "secondary" : "default"} disabled={owned(server.id)} onClick={() => { setSelectedId(server.id); setSubmitted(false); setError(null); }}>
-            {owned(server.id) ? <><Check /> Submitted</> : <><Wallet /> Buy</>}
+    <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3" data-enter>
+      {SERVERS.slice(page * 9, page * 9 + 9).map((server) => <article key={server.id} className="stone-surface overflow-hidden">
+        <div className="relative aspect-[4/3] overflow-hidden bg-background/60">
+          <img src={serverImages[server.imageIndex]?.url} alt={server.name} className="h-full w-full object-cover transition duration-300 hover:scale-105" loading="lazy" />
+          <span className="absolute right-2.5 top-2.5 rounded-full bg-background/85 px-2.5 py-0.5 text-[11px] font-bold text-accent backdrop-blur">
+            {server.priceTon} TON
+          </span>
+        </div>
+        <div className="p-3.5">
+          <h2 className="truncate text-sm font-bold sm:text-base">{server.name}</h2>
+          <p className="mt-1 text-xs font-semibold text-success">+{server.sessionReward} {COIN_SYMBOL} / 2h</p>
+          <Button
+            className={owned(server.id) ? "mt-3 h-10 w-full rounded-xl" : "mt-3 h-10 w-full rounded-xl bg-peach-gradient font-bold text-primary-foreground shadow-peach"}
+            variant={owned(server.id) ? "secondary" : "default"}
+            disabled={owned(server.id)}
+            onClick={() => { setSelectedId(server.id); setSubmitted(false); setError(null); }}
+          >
+            {owned(server.id) ? <><Check className="h-4 w-4" /> Submitted</> : <><Wallet className="h-4 w-4" /> Buy</>}
           </Button>
         </div>
       </article>)}
     </div>
-    <div className="mt-5 flex items-center justify-between">
-      <Button variant="outline" size="icon" aria-label="Previous servers" disabled={page === 0} onClick={() => setPage((p) => p - 1)}><ChevronLeft /></Button>
-      <span className="text-sm text-muted-foreground">{page + 1} / 10</span>
-      <Button variant="outline" size="icon" aria-label="Next servers" disabled={page === 9} onClick={() => setPage((p) => p + 1)}><ChevronRight /></Button>
+    <div className="mt-6 flex items-center justify-between">
+      <Button variant="outline" size="icon" className="rounded-xl" aria-label="Previous servers" disabled={page === 0} onClick={() => setPage((p) => p - 1)}><ChevronLeft /></Button>
+      <span className="rounded-full border border-border bg-card px-4 py-1 text-xs font-bold tabular-nums text-muted-foreground">{page + 1} / 10</span>
+      <Button variant="outline" size="icon" className="rounded-xl" aria-label="Next servers" disabled={page === 9} onClick={() => setPage((p) => p + 1)}><ChevronRight /></Button>
     </div>
     <p className="mt-5 text-xs text-muted-foreground">Purchases saved locally, not verified. Real payouts unavailable; rewards are not guaranteed returns.</p>
     <Dialog open={selected != null && !modalOpen} onOpenChange={(open) => { if (!open && !busy) setSelectedId(null); }}>
