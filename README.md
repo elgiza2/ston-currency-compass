@@ -16,7 +16,7 @@ https://t.me/stonerno
 
 ده توكن البوت الجديد 
 
-8954968090:AAFW2fEwXlQoCbaK9qFg5S1Xfex57I680B0
+[REDACTED: a bot token was exposed here; rotate it immediately.]
 
 This project was built with [Lovable](https://lovable.dev).
 

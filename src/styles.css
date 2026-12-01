@@ -3,9 +3,10 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+
 @theme inline {
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -13,134 +14,316 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background); --color-foreground: var(--foreground);
-  --color-card: var(--card); --color-card-foreground: var(--foreground);
-  --color-popover: var(--popover); --color-popover-foreground: var(--foreground);
-  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary); --color-secondary-foreground: var(--foreground);
-  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent); --color-accent-foreground: var(--background);
-  --color-destructive: var(--destructive); --color-destructive-foreground: var(--foreground);
-  --color-border: var(--border); --color-input: var(--border); --color-ring: var(--accent);
-  --color-success: var(--success); --color-coral: var(--accent);
-  --color-telegram: var(--accent); --color-telegram-foreground: var(--background);
-  --color-peach: var(--accent); --color-peach-light: var(--accent);
-  --color-peach-deep: var(--primary); --color-gold-border: var(--border);
-  --shadow-peach: var(--shadow-primary); --shadow-coin: var(--shadow-primary);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--background);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --color-success: var(--success);
+  --color-coral: var(--accent);
+  --color-telegram: var(--accent);
+  --color-telegram-foreground: var(--background);
+  --color-peach: var(--accent);
+  --color-peach-light: var(--accent);
+  --color-peach-deep: var(--primary);
+  --color-gold-border: var(--border);
+  --shadow-peach: var(--shadow-primary);
+  --shadow-coin: var(--shadow-primary);
 }
+
 :root {
+  color-scheme: dark;
   --radius: 1rem;
-  --background: oklch(0.115 0.016 255);
-  --foreground: oklch(0.97 0.006 240);
-  --card: oklch(0.16 0.019 252);
-  --popover: oklch(0.145 0.018 252);
-  --primary: oklch(0.77 0.15 205);
-  --primary-end: oklch(0.66 0.17 228);
-  --primary-foreground: oklch(0.12 0.02 250);
-  --secondary: oklch(0.21 0.024 252);
-  --muted: oklch(0.195 0.02 252);
-  --muted-foreground: oklch(0.69 0.022 248);
-  --accent: oklch(0.83 0.14 82);
-  --success: oklch(0.78 0.15 158);
-  --destructive: oklch(0.68 0.2 24);
-  --border: oklch(0.74 0.04 245 / 0.15);
-  --stone-sheen: oklch(0.84 0.08 215 / 0.06);
-  --stone-glow: oklch(0.66 0.17 228 / 0.16);
-  --shadow-primary: 0 10px 28px -10px color-mix(in oklab, var(--primary) 50%, transparent);
-  --stone-shadow: 0 12px 32px -18px oklch(0 0 0 / 0.65), inset 0 1px 0 oklch(0.95 0.03 220 / 0.08);
+  --background: oklch(0.135 0.012 165);
+  --foreground: oklch(0.94 0.012 155);
+  --card: oklch(0.175 0.014 165);
+  --popover: oklch(0.16 0.013 165);
+  --primary: oklch(0.79 0.15 157);
+  --primary-end: oklch(0.7 0.14 168);
+  --primary-foreground: oklch(0.16 0.025 165);
+  --secondary: oklch(0.22 0.016 165);
+  --muted: oklch(0.205 0.014 165);
+  --muted-foreground: oklch(0.69 0.018 160);
+  --accent: oklch(0.82 0.12 145);
+  --success: oklch(0.79 0.15 150);
+  --destructive: oklch(0.69 0.19 26);
+  --border: oklch(0.8 0.025 158 / 0.13);
+  --stone-sheen: oklch(0.9 0.025 160 / 0.025);
+  --stone-glow: oklch(0.64 0.12 158 / 0.105);
+  --shadow-primary: 0 8px 24px -14px color-mix(in oklab, var(--primary) 35%, transparent);
+  --stone-shadow: 0 12px 36px -24px oklch(0 0 0 / 0.75), inset 0 1px 0 oklch(0.95 0.02 155 / 0.035);
   --gradient-peach: linear-gradient(135deg, var(--primary), var(--primary-end));
   --gradient-symbol: linear-gradient(110deg, var(--primary) 15%, var(--accent));
-  --gradient-glow: radial-gradient(75% 360px at 50% 0%, var(--stone-glow), transparent 72%);
+  --gradient-glow: radial-gradient(65% 420px at 50% -8%, var(--stone-glow), transparent 75%);
   --gradient-ring: linear-gradient(140deg, var(--primary), var(--accent));
   --gradient-core: var(--background);
-  --coin-core-edge: var(--background); --peach: var(--accent); --peach-deep: var(--primary);
+  --coin-core-edge: var(--background);
+  --peach: var(--accent);
+  --peach-deep: var(--primary);
 }
+
 @layer base {
-  * { border-color: var(--border); letter-spacing: 0; }
-  html { font-size: 93.75%; }
-  html, body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  body { margin: 0; }
-  button, a, input { -webkit-tap-highlight-color: transparent; }
-  button, a { touch-action: manipulation; }
-  button { cursor: pointer; }
-  h1, h2 { font-family: var(--font-display); letter-spacing: 0; }
-  a, button { outline-offset: 4px; }
+  * {
+    border-color: var(--border);
+    letter-spacing: 0;
+  }
+  html {
+    font-size: 93.75%;
+    scroll-behavior: smooth;
+  }
+  html,
+  body {
+    min-height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  a,
+  button {
+    outline-offset: 4px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  ::selection {
+    color: var(--primary-foreground);
+    background: var(--primary);
+  }
 }
-@utility bg-peach-gradient { background-image: var(--gradient-peach); }
-@utility bg-top-glow { background-image: var(--gradient-glow); }
-@utility text-symbol-gradient { background-image: var(--gradient-symbol); background-clip: text; color: transparent; }
-@utility coin-ring { background: var(--gradient-ring); }
-@utility coin-core { background: var(--gradient-core); }
-@utility coin-ticks { background: repeating-conic-gradient(from 0deg, var(--background) 0deg 2deg, transparent 2deg 9deg); mask: radial-gradient(circle closest-side, transparent 86%, var(--foreground) 87%, var(--foreground) 98%, transparent 99%); }
-@utility pb-safe { padding-bottom: max(env(safe-area-inset-bottom), .75rem); }
-@keyframes coin-float { 50% { transform: translateY(-6px); } }
-@keyframes coin-spin { to { transform: rotate(360deg); } }
-@keyframes live-pulse { 50% { opacity: .35; } }
-@utility animate-coin-float { animation: coin-float 4.5s ease-in-out infinite; }
-@utility animate-coin-spin { animation: coin-spin 14s linear infinite; }
-@utility animate-live { animation: live-pulse 2s ease-in-out infinite; }
+
+@utility bg-peach-gradient {
+  background-image: var(--gradient-peach);
+}
+@utility bg-top-glow {
+  background-image: var(--gradient-glow);
+}
+@utility text-symbol-gradient {
+  background-image: var(--gradient-symbol);
+  background-clip: text;
+  color: transparent;
+}
+@utility coin-ring {
+  background: var(--gradient-ring);
+}
+@utility coin-core {
+  background: var(--gradient-core);
+}
+@utility coin-ticks {
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--background) 0deg 2deg,
+    transparent 2deg 9deg
+  );
+  mask: radial-gradient(
+    circle closest-side,
+    transparent 86%,
+    var(--foreground) 87%,
+    var(--foreground) 98%,
+    transparent 99%
+  );
+}
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+@keyframes coin-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes coin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes live-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@utility animate-coin-float {
+  animation: coin-float 5s ease-in-out infinite;
+}
+@utility animate-coin-spin {
+  animation: coin-spin 18s linear infinite;
+}
+@utility animate-live {
+  animation: live-pulse 2.2s ease-in-out infinite;
+}
 
 .stone-app {
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--background);
   background-image: var(--gradient-glow);
-  overflow-x: clip;
 }
+
 .stone-main {
   position: relative;
-  max-width: 1080px;
+  width: min(100%, 1120px);
   margin: 0 auto;
-  padding: calc(18px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) 20px 116px;
+  padding: calc(
+      22px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)
+    )
+    24px 112px;
 }
+
 .stone-surface {
-  background: linear-gradient(180deg, var(--stone-sheen), transparent 42%), var(--card);
   border: 1px solid var(--border);
-  border-radius: 1.25rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, var(--stone-sheen), transparent 44%), var(--card);
   box-shadow: var(--stone-shadow);
 }
+
+.stone-home-console {
+  border: 1px solid color-mix(in oklab, var(--primary) 20%, var(--border));
+  border-radius: 1.45rem;
+  background:
+    radial-gradient(
+      70% 45% at 50% 0%,
+      color-mix(in oklab, var(--primary) 7%, transparent),
+      transparent 75%
+    ),
+    var(--card);
+  box-shadow: var(--stone-shadow);
+}
+
 .stone-dock-wrap {
   position: fixed;
+  z-index: 40;
   inset-inline: 0;
   bottom: 0;
-  z-index: 40;
-  padding: 0 12px max(env(safe-area-inset-bottom), 0.7rem);
+  padding: 0 14px max(env(safe-area-inset-bottom), 0.7rem);
   pointer-events: none;
 }
+
 .stone-dock {
-  pointer-events: auto;
-  max-width: 460px;
+  width: min(100%, 480px);
   margin: 0 auto;
-  border-radius: 1.35rem;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--popover) 88%, transparent);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 18px 40px -12px oklch(0 0 0 / 0.75), inset 0 1px 0 oklch(0.95 0.03 220 / 0.09);
   padding: 5px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 11%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in oklab, var(--popover) 90%, transparent);
+  box-shadow:
+    0 16px 44px -18px oklch(0 0 0 / 0.9),
+    inset 0 1px 0 oklch(0.95 0.02 155 / 0.06);
+  backdrop-filter: blur(22px);
+  pointer-events: auto;
 }
+
 .stone-progress {
   height: 7px;
+  overflow: hidden;
   border-radius: 999px;
   background: var(--secondary);
-  overflow: hidden;
 }
 .stone-progress > div {
   height: 100%;
-  border-radius: 999px;
+  border-radius: inherit;
   background: var(--gradient-peach);
-  transition: width 0.8s linear;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-
-.stone-app .bg-peach-gradient { border: 1px solid color-mix(in oklab, var(--primary) 75%, var(--foreground)); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 32%, transparent), var(--shadow-primary); }
-.stone-home-console {
-  background: radial-gradient(85% 60% at 50% 0%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%), var(--card);
-  border: 1px solid var(--border);
-  border-radius: 1.5rem;
-  box-shadow: var(--stone-shadow);
+.reward-art {
+  object-fit: contain;
 }
-.reward-art { object-fit: contain; }
 .game-banner {
-  background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 18%, var(--card)), color-mix(in oklab, var(--accent) 10%, var(--card)));
-  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  border-color: color-mix(in oklab, var(--primary) 22%, var(--border));
+  background: linear-gradient(
+    125deg,
+    color-mix(in oklab, var(--primary) 8%, var(--card)),
+    var(--card) 65%
+  );
 }
-@media (max-width: 640px) { .stone-main { padding-inline: 16px; } }
+
+.stone-app .bg-peach-gradient {
+  border: 1px solid color-mix(in oklab, var(--primary) 70%, var(--foreground));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 24%, transparent),
+    var(--shadow-primary);
+}
+
+[data-enter] {
+  animation: enter-soft 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes enter-soft {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 900px) {
+  .stone-main {
+    padding-top: 30px;
+    padding-bottom: 48px;
+  }
+  .stone-dock-wrap {
+    inset-inline-start: auto;
+    right: 24px;
+    bottom: 24px;
+    width: auto;
+  }
+  .stone-dock {
+    width: 470px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stone-main {
+    padding-inline: 16px;
+  }
+  .stone-dock-wrap {
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
